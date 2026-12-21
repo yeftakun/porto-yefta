@@ -344,8 +344,7 @@ const modalTitle = document.getElementById("projectModalTitle");
 const modalSubtitle = document.getElementById("modalSubtitle");
 const modalTags = document.getElementById("modalTags");
 
-const primaryContactLinks = document.getElementById("primaryContactLinks");
-const socialContactLinks = document.getElementById("socialContactLinks");
+const contactLinks = document.getElementById("contactLinks");
 
 
 /* =====================================================
@@ -1267,47 +1266,28 @@ function renderContactLink({
     external = false
 }) {
 
-    const iconHTML =
-        contactIcons[icon] || "";
-
-    const isAvailable = Boolean(href);
-
-    const content = `
-        <span class="contact-link-icon">${iconHTML}</span>
-
-        <span class="contact-link-text">
-            <strong>${escapeHTML(title)}</strong>
-            <span>${escapeHTML(description)}</span>
-        </span>
-
-        <span class="contact-link-arrow" aria-hidden="true">
-            ${isAvailable ? "↗" : "—"}
-        </span>
-    `;
-
-
-    if (!isAvailable) {
-
-        return `
-            <div class="contact-link contact-pending">
-                ${content}
-            </div>
-        `;
-
+    if (!href) {
+        return "";
     }
 
-
-    const attributes = external
-        ? externalLinkAttributes()
-        : "";
+    const iconHTML = contactIcons[icon] || "";
+    const attributes = external ? externalLinkAttributes() : "";
 
     return `
         <a
             class="contact-link"
             href="${escapeHTML(href)}"
+            aria-label="${escapeHTML(`${title}: ${description}`)}"
             ${attributes}
         >
-            ${content}
+            <span class="contact-link-icon">${iconHTML}</span>
+
+            <span class="contact-link-text">
+                <strong>${escapeHTML(title)}</strong>
+                <span>${escapeHTML(description)}</span>
+            </span>
+
+            <span class="contact-link-arrow" aria-hidden="true">↗</span>
         </a>
     `;
 
@@ -1316,65 +1296,44 @@ function renderContactLink({
 
 function renderContact() {
 
-    if (!primaryContactLinks || !socialContactLinks) {
+    if (!contactLinks) {
         return;
     }
 
-
-    /* Email and LinkedIn */
-
-    const emailDescription = CONTACT.email
-        ? CONTACT.email
-        : "Email address to be added";
-
-    const linkedinDescription = CONTACT.linkedin
-        ? "Professional profile"
-        : "LinkedIn URL to be added";
-
-
-    primaryContactLinks.innerHTML = [
-
-        renderContactLink({
+    const links = [
+        {
             icon: "email",
             title: "Email",
-            description: emailDescription,
-            href: CONTACT.email
-                ? `mailto:${CONTACT.email}`
-                : ""
-        }),
-
-        renderContactLink({
+            description: CONTACT.email,
+            href: CONTACT.email ? `mailto:${CONTACT.email}` : ""
+        },
+        {
             icon: "linkedin",
             title: "LinkedIn",
-            description: linkedinDescription,
+            description: "Professional profile",
             href: CONTACT.linkedin,
             external: true
-        })
-
-    ].join("");
-
-
-    /* GitHub and personal social hub */
-
-    socialContactLinks.innerHTML = [
-
-        renderContactLink({
+        },
+        {
             icon: "github",
             title: "GitHub",
             description: "Repositories and projects",
             href: CONTACT.github,
             external: true
-        }),
-
-        renderContactLink({
+        },
+        {
             icon: "website",
             title: "yeftaasyel.net",
-            description: "My social hub and online presence",
+            description: "Social hub and online presence",
             href: CONTACT.website,
             external: true
-        })
+        }
+    ];
 
-    ].join("");
+    contactLinks.innerHTML = links
+        .map(renderContactLink)
+        .filter(Boolean)
+        .join("");
 
 }
 
