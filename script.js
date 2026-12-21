@@ -325,8 +325,8 @@ const PROJECTS = {
 const pageViewport = document.getElementById("pageViewport");
 const pageTrack = document.getElementById("pageTrack");
 
-const globalFooter = document.getElementById("siteFooter");
-const footerContext = document.getElementById("footerContext");
+const pageFooters = document.querySelectorAll(".page-footer");
+const backToTopButton = document.getElementById("backToTop");
 
 const aboutTrack = document.getElementById("aboutTrack");
 const aboutIntroduction = document.getElementById("aboutIntroduction");
@@ -469,33 +469,78 @@ function updateMainNavigation(page) {
 }
 
 
-function updateFooter(page) {
+function updateFooter(route) {
 
-    if (globalFooter) {
+    pageFooters.forEach((footer) => {
 
-        const isHome = page === "home";
+        const isActive = footer.dataset.footerRoute === route;
 
-        globalFooter.hidden = isHome;
+        footer.classList.toggle("is-active", isActive);
+        footer.setAttribute("aria-hidden", String(!isActive));
+        footer.inert = !isActive;
 
-        globalFooter.setAttribute(
-            "aria-hidden",
-            String(isHome)
-        );
-
-    }
-
-    if (footerContext) {
-
-        const labels = {
-            about: "About / Introduction",
-            projects: "Selected Projects"
-        };
-
-        footerContext.textContent = labels[page] || "";
-
-    }
+    });
 
 }
+
+
+/* =====================================================
+   BACK TO TOP / ACTIVE SCROLL CONTAINER
+===================================================== */
+
+function getActiveScrollContainer() {
+
+    if (currentRoute === "about-details") {
+        return detailsScroll;
+    }
+
+    if (currentRoute === "about") {
+        return aboutIntroduction;
+    }
+
+    return document.getElementById(`page-${currentPage}`);
+
+}
+
+
+function updateBackToTop() {
+
+    if (!backToTopButton) {
+        return;
+    }
+
+    const activeScroller = getActiveScrollContainer();
+    const shouldShow = Boolean(activeScroller && activeScroller.scrollTop > 320);
+
+    backToTopButton.classList.toggle("is-visible", shouldShow);
+    backToTopButton.setAttribute("aria-hidden", String(!shouldShow));
+    backToTopButton.disabled = !shouldShow;
+
+}
+
+
+[
+    document.getElementById("page-home"),
+    aboutIntroduction,
+    detailsScroll,
+    document.getElementById("page-projects")
+].filter(Boolean).forEach((scrollContainer) => {
+
+    scrollContainer.addEventListener("scroll", updateBackToTop, { passive: true });
+
+});
+
+
+backToTopButton?.addEventListener("click", () => {
+
+    const activeScroller = getActiveScrollContainer();
+
+    activeScroller?.scrollTo({
+        top: 0,
+        behavior: reducedMotionQuery.matches ? "auto" : "smooth"
+    });
+
+});
 
 
 function updateHorizontalPosition() {
@@ -707,7 +752,7 @@ function applyRoute(
 
     /* Global footer */
 
-    updateFooter(destinationPage);
+    updateFooter(route);
 
 
     /* Accessibility */
@@ -722,6 +767,8 @@ function applyRoute(
             ? "details"
             : "intro"
     );
+
+    updateBackToTop();
 
 
     /* Close mobile menu */
@@ -795,7 +842,7 @@ function initializeNavigation() {
 
     updateHorizontalPosition();
     updateMainNavigation(currentPage);
-    updateFooter(currentPage);
+    updateFooter(initialRoute);
     updateHorizontalAccessibility();
 
     updateAboutView(
@@ -803,6 +850,8 @@ function initializeNavigation() {
             ? "details"
             : "intro"
     );
+
+    updateBackToTop();
 
 }
 
@@ -2051,9 +2100,6 @@ function setBackgroundInert(isInert) {
         pageViewport.inert = isInert;
     }
 
-    if (globalFooter) {
-        globalFooter.inert = isInert;
-    }
 
 }
 
