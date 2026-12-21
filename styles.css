@@ -1,8 +1,7 @@
 
 /* =====================================================
    YEFTA ASYEL PORTFOLIO
-   Horizontal Page Transition
-   Clean Technical Minimalism
+   Global Fixed Layout + Page Transitions
 ===================================================== */
 
 
@@ -31,7 +30,7 @@
 
     --success: #16A34A;
 
-    --nav-background: rgba(248, 250, 252, 0.90);
+    --nav-background: rgba(248, 250, 252, 0.92);
 
     --shadow-small: 0 4px 16px rgba(15, 23, 42, 0.04);
     --shadow-medium: 0 12px 32px rgba(15, 23, 42, 0.07);
@@ -42,6 +41,7 @@
 
     --container-width: 1120px;
     --header-height: 68px;
+    --footer-height: 60px;
 
     --radius-small: 8px;
     --radius-medium: 14px;
@@ -50,8 +50,12 @@
 
     --transition-fast: 0.18s ease;
     --transition: 0.25s ease;
-    --slide-duration: 620ms;
-    --slide-easing: cubic-bezier(0.77, 0, 0.175, 1);
+
+    --page-transition: 620ms;
+    --page-easing: cubic-bezier(0.77, 0, 0.175, 1);
+
+    --about-transition: 550ms;
+    --about-easing: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 
@@ -76,7 +80,7 @@
 
     --success: #4ADE80;
 
-    --nav-background: rgba(11, 18, 32, 0.90);
+    --nav-background: rgba(11, 18, 32, 0.92);
 
     --shadow-small: 0 4px 16px rgba(0, 0, 0, 0.12);
     --shadow-medium: 0 12px 32px rgba(0, 0, 0, 0.20);
@@ -94,12 +98,14 @@
 }
 
 html {
+    height: 100%;
     scroll-behavior: smooth;
 }
 
 body {
+    width: 100%;
     min-width: 320px;
-    min-height: 100%;
+    height: 100%;
 
     overflow: hidden;
 
@@ -147,6 +153,10 @@ svg {
     background: #2563EB;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 .container {
     width: min(
         var(--container-width),
@@ -170,57 +180,13 @@ svg {
 
 
 /* =====================================================
-   03. TYPOGRAPHY
+   03. APP SHELL
+   Header and footer remain outside page-track
 ===================================================== */
 
-h1,
-h2,
-h3,
-h4,
-h5 {
-    color: var(--text-primary);
-
-    font-family: var(--font-heading);
-    font-weight: 800;
-    line-height: 1.2;
-}
-
-h1 {
-    font-size: clamp(40px, 5.5vw, 68px);
-    letter-spacing: -2.8px;
-}
-
-h2 {
-    font-size: clamp(36px, 4.5vw, 54px);
-    letter-spacing: -2px;
-}
-
-h3 {
-    font-size: 26px;
-    letter-spacing: -0.9px;
-}
-
-h4 {
-    font-size: 17px;
-    letter-spacing: -0.4px;
-}
-
-h5 {
-    font-size: 13px;
-}
-
-p {
-    color: var(--text-secondary);
-}
-
-
-/* =====================================================
-   04. HORIZONTAL PAGE SYSTEM
-===================================================== */
-
-.page-viewport {
-    position: fixed;
-    inset: 0;
+.app-shell {
+    display: flex;
+    flex-direction: column;
 
     width: 100%;
     height: 100vh;
@@ -231,35 +197,46 @@ p {
     background: var(--background);
 }
 
-.page-track {
-    --page-index: 0;
+.page-viewport {
+    position: relative;
 
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    background: var(--background);
+}
+
+
+/* =====================================================
+   04. HORIZONTAL PAGE TRANSITION
+===================================================== */
+
+.page-track {
     display: flex;
 
-    width: 400%;
+    width: 300%;
     height: 100%;
 
-    transform: translate3d(
-        calc(var(--page-index) * -25%),
-        0,
-        0
-    );
+    transform: translate3d(0, 0, 0);
 
     transition:
-        transform var(--slide-duration) var(--slide-easing);
+        transform var(--page-transition) var(--page-easing);
 
     will-change: transform;
 }
 
 .page-panel {
-    position: relative;
+    flex: 0 0 33.333333%;
 
-    flex: 0 0 25%;
-    width: 25%;
+    width: 33.333333%;
     height: 100%;
-
-    display: flex;
-    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
 
     overflow-x: hidden;
     overflow-y: auto;
@@ -274,7 +251,7 @@ p {
 }
 
 .page-panel::-webkit-scrollbar {
-    width: 7px;
+    width: 6px;
 }
 
 .page-panel::-webkit-scrollbar-thumb {
@@ -282,24 +259,31 @@ p {
     border-radius: var(--radius-pill);
 }
 
-.page-main {
-    flex: 1 0 auto;
+.page-content {
+    min-height: 100%;
     width: 100%;
+}
+
+.about-page {
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
 }
 
 
 /* =====================================================
-   05. NAVIGATION
+   05. GLOBAL HEADER
 ===================================================== */
 
 .site-header {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 1000;
 
-    flex-shrink: 0;
+    flex: 0 0 var(--header-height);
 
     width: 100%;
+    height: var(--header-height);
 
     background: var(--nav-background);
 
@@ -307,19 +291,15 @@ p {
 
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-
-    transition:
-        background var(--transition),
-        border-color var(--transition);
 }
 
 .navbar {
-    min-height: var(--header-height);
+    height: 100%;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    gap: 20px;
 }
 
 .brand {
@@ -337,43 +317,42 @@ p {
     color: var(--accent);
 }
 
+
+/* Navigation */
+
 .nav-menu {
-    position: absolute;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-
-    display: none;
-    flex-direction: column;
-    gap: 0;
-
-    padding: 10px 20px 18px;
-
-    background: var(--surface);
-
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow-medium);
-}
-
-.nav-menu.is-open {
     display: flex;
+    align-items: center;
+    gap: 34px;
 }
 
 .nav-link {
-    padding: 13px 0;
+    position: relative;
+
+    padding: 24px 0;
 
     color: var(--text-secondary);
 
-    border-bottom: 1px solid var(--border);
-
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
 
     transition: color var(--transition);
 }
 
-.nav-link:last-child {
-    border-bottom: none;
+.nav-link::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 17px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--accent);
+    border-radius: var(--radius-pill);
+
+    transition: width var(--transition);
 }
 
 .nav-link:hover,
@@ -381,10 +360,17 @@ p {
     color: var(--accent);
 }
 
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+
+/* Header controls */
+
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
 }
 
 .theme-toggle {
@@ -427,13 +413,14 @@ p {
 }
 
 
-/* Hamburger */
+/* Mobile menu */
 
 .mobile-menu-toggle {
+    display: none;
+
     width: 40px;
     height: 40px;
 
-    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -472,8 +459,84 @@ p {
 
 
 /* =====================================================
-   06. BUTTON SYSTEM
+   06. GLOBAL FOOTER
 ===================================================== */
+
+.site-footer {
+    position: relative;
+    z-index: 100;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    min-height: var(--footer-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-content .brand {
+    font-size: 21px;
+}
+
+.footer-content p,
+.footer-location {
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   07. TYPOGRAPHY & BUTTONS
+===================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: var(--text-primary);
+
+    font-family: var(--font-heading);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(40px, 5.5vw, 68px);
+    letter-spacing: -2.8px;
+}
+
+h2 {
+    font-size: clamp(36px, 4.5vw, 54px);
+    letter-spacing: -2px;
+}
+
+h3 {
+    font-size: 26px;
+    letter-spacing: -0.9px;
+}
+
+h4 {
+    font-size: 17px;
+    letter-spacing: -0.4px;
+}
+
+h5 {
+    font-size: 13px;
+}
+
+p {
+    color: var(--text-secondary);
+}
 
 .button {
     min-height: 47px;
@@ -511,7 +574,6 @@ p {
 .button-primary:hover {
     background: #1D4ED8;
     border-color: #1D4ED8;
-
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
 }
 
@@ -541,38 +603,38 @@ p {
 
 
 /* =====================================================
-   07. HOME PAGE
+   08. HOME PAGE
 ===================================================== */
 
 .home-section {
     position: relative;
 
-    min-height: calc(100dvh - var(--header-height) - 75px);
+    min-height: 100%;
 
     display: flex;
     align-items: center;
 
-    padding: 65px 0 85px;
+    padding: 55px 0 75px;
 
     overflow: hidden;
-
-    border-bottom: 1px solid var(--border);
 }
 
 .home-layout {
     display: grid;
+
     grid-template-columns: 1fr;
 
     align-items: center;
-    gap: 45px;
+    gap: 42px;
 }
 
-.home-content {
+.home-introduction {
     max-width: 670px;
 }
 
-.home-content h1 {
+.home-introduction h1 {
     max-width: 680px;
+
     margin-top: 20px;
     margin-bottom: 22px;
 }
@@ -641,7 +703,7 @@ p {
 }
 
 
-/* Home portrait */
+/* Home photo */
 
 .home-visual {
     display: flex;
@@ -673,24 +735,6 @@ p {
     opacity: 0.35;
 }
 
-.profile-frame::after {
-    content: "";
-
-    position: absolute;
-    top: 25px;
-    right: -28px;
-    z-index: -2;
-
-    width: 90px;
-    height: 90px;
-
-    background-image:
-        radial-gradient(var(--text-muted) 1px, transparent 1px);
-
-    background-size: 12px 12px;
-    opacity: 0.45;
-}
-
 .profile-image,
 .profile-placeholder {
     position: absolute;
@@ -709,6 +753,7 @@ p {
     object-position: center 35%;
 
     opacity: 0;
+
     transition: opacity var(--transition);
 }
 
@@ -813,7 +858,7 @@ p {
 }
 
 
-/* Scroll indicator */
+/* Home scroll hint */
 
 .home-bottom {
     position: absolute;
@@ -822,7 +867,6 @@ p {
 
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 12px;
 
     transform: translateX(-50%);
@@ -845,16 +889,73 @@ p {
 
 
 /* =====================================================
-   08. ABOUT INTRODUCTION PAGE
+   09. ABOUT PAGE / VERTICAL VIEWPORT
+===================================================== */
+
+.about-viewport {
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+.about-track {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 200%;
+
+    transform: translate3d(0, 0, 0);
+
+    transition:
+        transform var(--about-transition) var(--about-easing);
+
+    will-change: transform;
+}
+
+.about-subpage {
+    flex: 0 0 50%;
+
+    width: 100%;
+    height: 50%;
+    min-height: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+
+    background: var(--background);
+
+    outline: none;
+}
+
+.about-subpage::-webkit-scrollbar {
+    width: 6px;
+}
+
+.about-subpage::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-pill);
+}
+
+
+/* =====================================================
+   10. ABOUT INTRODUCTION
 ===================================================== */
 
 .about-hero {
-    min-height: calc(100dvh - var(--header-height) - 75px);
+    min-height: 100%;
 
     display: flex;
     align-items: center;
 
-    padding: 55px 0 75px;
+    padding: 45px 0 60px;
 }
 
 .about-hero-layout {
@@ -862,7 +963,7 @@ p {
     grid-template-columns: 1fr;
 
     align-items: center;
-    gap: 42px;
+    gap: 38px;
 }
 
 
@@ -881,7 +982,6 @@ p {
     aspect-ratio: 4 / 5;
 
     background: var(--surface-secondary);
-
     border: 1px solid var(--border);
     border-radius: var(--radius-large);
 }
@@ -917,6 +1017,7 @@ p {
     object-position: center 35%;
 
     opacity: 0;
+
     transition: opacity var(--transition);
 }
 
@@ -992,7 +1093,7 @@ p {
 }
 
 
-/* About biography */
+/* About text */
 
 .about-hero-content {
     max-width: 580px;
@@ -1011,8 +1112,7 @@ p {
 
 .about-greeting {
     display: block;
-
-    margin-top: 24px;
+    margin-top: 23px;
 
     color: var(--text-primary);
 
@@ -1035,7 +1135,7 @@ p {
 }
 
 
-/* About meta information */
+/* About quick information */
 
 .about-hero-details {
     display: grid;
@@ -1068,13 +1168,13 @@ p {
 }
 
 
-/* More of Me CTA */
+/* More of Me */
 
 .about-hero-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 17px;
+    gap: 16px;
 
     margin-top: 29px;
 }
@@ -1089,33 +1189,57 @@ p {
 
 
 /* =====================================================
-   09. ABOUT DETAILS PAGE
+   11. ABOUT DETAILS
 ===================================================== */
 
-.details-container {
-    padding-top: 50px;
-    padding-bottom: 70px;
+.details-scroll {
+    width: 100%;
+    height: 100%;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
 }
+
+.details-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.details-scroll::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-pill);
+}
+
+.details-container {
+    padding-top: 42px;
+    padding-bottom: 60px;
+}
+
+
+/* Details heading */
 
 .details-page-heading {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
+    align-items: flex-start;
     flex-direction: column;
-    gap: 22px;
+    gap: 20px;
 
-    padding-bottom: 32px;
+    padding-bottom: 25px;
 }
 
 .details-page-heading h2 {
-    margin-top: 12px;
+    margin-top: 10px;
+
     font-size: clamp(37px, 4vw, 48px);
 }
 
 .details-page-heading p {
     max-width: 520px;
 
-    margin-top: 10px;
+    margin-top: 9px;
 
     font-size: 12px;
     line-height: 1.8;
@@ -1125,12 +1249,12 @@ p {
 /* Back button */
 
 .back-intro-button {
+    min-height: 40px;
+    padding: 0 13px;
+
     display: inline-flex;
     align-items: center;
     gap: 9px;
-
-    min-height: 40px;
-    padding: 0 13px;
 
     color: var(--text-secondary);
     background: var(--surface);
@@ -1141,10 +1265,7 @@ p {
     font-size: 11px;
     font-weight: 600;
 
-    transition:
-        color var(--transition),
-        border-color var(--transition),
-        background var(--transition);
+    transition: var(--transition);
 }
 
 .back-intro-button:hover {
@@ -1154,11 +1275,11 @@ p {
 }
 
 
-/* Details anchor navigation */
+/* Details sticky navigation */
 
 .details-anchor-nav {
     position: sticky;
-    top: var(--header-height);
+    top: 0;
     z-index: 100;
 
     padding: 12px 0;
@@ -1224,23 +1345,18 @@ p {
 
 
 /* =====================================================
-   10. ABOUT DETAILS - VERTICAL SECTION SYSTEM
+   12. DETAILS SECTION SYSTEM
 ===================================================== */
 
 .detail-section {
-    display: block;
+    padding: 48px 0;
 
-    padding: 50px 0;
-
-    scroll-margin-top: 150px;
+    scroll-margin-top: 90px;
 }
 
 .detail-section + .detail-section {
     border-top: 1px solid var(--border);
 }
-
-
-/* Section heading */
 
 .detail-section-heading {
     display: flex;
@@ -1285,7 +1401,7 @@ p {
 
 
 /* =====================================================
-   11. EDUCATION
+   13. EDUCATION
 ===================================================== */
 
 .education-entry {
@@ -1367,6 +1483,7 @@ p {
 
 .entry-location {
     display: inline-block;
+
     margin-top: 11px;
 
     color: var(--accent);
@@ -1389,12 +1506,10 @@ p {
 
 
 /* =====================================================
-   12. EXPERIENCE
+   14. EXPERIENCE
 ===================================================== */
 
 .experience-entry {
-    position: relative;
-
     display: flex;
     align-items: flex-start;
     gap: 17px;
@@ -1410,8 +1525,6 @@ p {
 }
 
 .experience-entry-marker {
-    position: relative;
-
     flex-shrink: 0;
 
     width: 10px;
@@ -1434,7 +1547,6 @@ p {
 .experience-entry-heading {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
     flex-direction: column;
     gap: 12px;
 }
@@ -1458,8 +1570,8 @@ p {
     flex-wrap: wrap;
     gap: 9px;
 
-    margin-top: 20px;
     padding-top: 17px;
+    margin-top: 20px;
 
     border-top: 1px solid var(--border);
 }
@@ -1483,13 +1595,9 @@ p {
     border-color: var(--accent);
 }
 
-.experience-project-links button span {
-    margin-left: 4px;
-}
-
 
 /* =====================================================
-   13. SKILLS
+   15. SKILLS
 ===================================================== */
 
 .skills-list {
@@ -1513,16 +1621,12 @@ p {
     transition: background var(--transition);
 }
 
-.detail-skill-item:first-child {
-    border-radius: var(--radius-medium) var(--radius-medium) 0 0;
+.detail-skill-item:hover {
+    background: var(--surface-secondary);
 }
 
 .detail-skill-item:last-child {
     border-bottom: none;
-}
-
-.detail-skill-item:hover {
-    background: var(--surface-secondary);
 }
 
 .skill-index {
@@ -1549,13 +1653,13 @@ p {
 
 
 /* =====================================================
-   14. TECHNOLOGIES
+   16. TECHNOLOGIES
 ===================================================== */
 
 .technology-groups {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 18px;
 }
 
 .technology-group {
@@ -1649,7 +1753,7 @@ p {
 
 
 /* =====================================================
-   15. CONTACT
+   17. CONTACT
 ===================================================== */
 
 .detail-contact-section {
@@ -1709,9 +1813,6 @@ p {
     line-height: 1.9;
 }
 
-
-/* Contact decoration */
-
 .contact-decoration {
     position: absolute;
     z-index: -1;
@@ -1737,9 +1838,6 @@ p {
     width: 235px;
     height: 235px;
 }
-
-
-/* Contact side */
 
 .contact-side {
     display: flex;
@@ -1774,44 +1872,13 @@ p {
 
 
 /* =====================================================
-   16. DETAILS PAGE END NAVIGATION
+   18. PROJECTS
 ===================================================== */
-
-.details-bottom-navigation {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-
-    padding-top: 22px;
-    margin-top: 25px;
-
-    border-top: 1px solid var(--border);
-}
-
-.details-bottom-label {
-    color: var(--text-muted);
-
-    font-family: var(--font-mono);
-    font-size: 8px;
-    letter-spacing: 1.3px;
-}
-
-
-/* =====================================================
-   17. PROJECTS PAGE
-===================================================== */
-
-.projects-page {
-    display: flex;
-    flex-direction: column;
-}
 
 .projects-section {
-    flex: 1;
+    min-height: 100%;
 
-    padding: 50px 0 75px;
+    padding: 45px 0 65px;
 
     background: var(--surface-secondary);
 }
@@ -1820,9 +1887,9 @@ p {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
-    gap: 16px;
+    gap: 15px;
 
-    margin-bottom: 32px;
+    margin-bottom: 30px;
 }
 
 .projects-header h2 {
@@ -2006,41 +2073,6 @@ p {
 
 
 /* =====================================================
-   18. FOOTER
-===================================================== */
-
-.page-footer {
-    flex-shrink: 0;
-
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-}
-
-.footer-content {
-    min-height: 75px;
-
-    display: flex;
-    align-items: flex-start;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-
-    padding-top: 13px;
-    padding-bottom: 13px;
-}
-
-.footer-content .brand {
-    font-size: 21px;
-}
-
-.footer-content p,
-.footer-location {
-    color: var(--text-secondary);
-    font-size: 10px;
-}
-
-
-/* =====================================================
    19. SCROLL REVEAL
 ===================================================== */
 
@@ -2060,7 +2092,7 @@ p {
 
 
 /* =====================================================
-   20. FOCUS & ACCESSIBILITY
+   20. ACCESSIBILITY
 ===================================================== */
 
 :focus-visible {
@@ -2079,7 +2111,8 @@ p {
         transition-duration: 0.01ms !important;
     }
 
-    .page-track {
+    .page-track,
+    .about-track {
         transition: none !important;
     }
 
@@ -2092,13 +2125,14 @@ p {
 
 
 /* =====================================================
-   21. TABLET AND DESKTOP
+   21. MEDIUM SCREENS
 ===================================================== */
 
 @media (min-width: 701px) {
 
     :root {
         --header-height: 76px;
+        --footer-height: 60px;
     }
 
     .container {
@@ -2108,8 +2142,10 @@ p {
         );
     }
 
+
+    /* Header */
+
     .navbar {
-        min-height: var(--header-height);
         gap: 25px;
     }
 
@@ -2128,40 +2164,18 @@ p {
         padding: 0;
 
         background: transparent;
-
         border: none;
         box-shadow: none;
     }
 
     .nav-link {
-        position: relative;
-
         padding: 27px 0;
-
         border: none;
-
         font-size: 12px;
     }
 
     .nav-link::after {
-        content: "";
-
-        position: absolute;
-        left: 0;
         bottom: 19px;
-
-        width: 0;
-        height: 2px;
-
-        background: var(--accent);
-        border-radius: var(--radius-pill);
-
-        transition: width var(--transition);
-    }
-
-    .nav-link.active::after,
-    .nav-link:hover::after {
-        width: 100%;
     }
 
 
@@ -2169,22 +2183,18 @@ p {
 
     .home-layout {
         grid-template-columns: 1.1fr 0.9fr;
-        align-items: center;
-
         gap: 40px;
     }
 
     .profile-frame {
-        width: min(100%, 320px);
+        width: min(100%, 330px);
     }
 
 
-    /* About Intro */
+    /* About Introduction */
 
     .about-hero-layout {
         grid-template-columns: 0.85fr 1.15fr;
-        align-items: center;
-
         gap: 45px;
     }
 
@@ -2203,18 +2213,18 @@ p {
     .details-page-heading {
         align-items: flex-end;
         flex-direction: row;
+        justify-content: space-between;
         gap: 30px;
-
-        padding-bottom: 34px;
     }
+
+
+    /* Details Navigation */
 
     .details-anchor-nav {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 20px;
-
-        padding: 13px 0;
     }
 
     .anchor-nav-label {
@@ -2226,10 +2236,10 @@ p {
     }
 
 
-    /* Individual subsection spacing */
+    /* Details */
 
     .detail-section {
-        padding: 65px 0;
+        padding: 62px 0;
     }
 
     .detail-section-heading {
@@ -2258,13 +2268,16 @@ p {
         padding: 25px;
     }
 
+
+    /* Contact */
+
     .contact-banner {
-        flex-direction: row;
         align-items: flex-end;
+        flex-direction: row;
         justify-content: space-between;
         gap: 40px;
 
-        padding: 45px;
+        padding: 42px;
     }
 
     .contact-main {
@@ -2287,15 +2300,15 @@ p {
     /* Projects */
 
     .projects-section {
-        padding: 55px 0 75px;
+        padding: 55px 0 70px;
     }
 
     .projects-header {
         align-items: flex-end;
         flex-direction: row;
         justify-content: space-between;
-
         gap: 35px;
+
         margin-bottom: 40px;
     }
 
@@ -2320,16 +2333,15 @@ p {
     /* Footer */
 
     .footer-content {
-        align-items: center;
         flex-direction: row;
-        justify-content: space-between;
-
-        padding-top: 0;
-        padding-bottom: 0;
     }
 
 }
 
+
+/* =====================================================
+   22. LARGE SCREENS
+===================================================== */
 
 @media (min-width: 1000px) {
 
@@ -2354,16 +2366,20 @@ p {
     }
 
     .details-container {
-        padding-top: 55px;
-        padding-bottom: 85px;
+        padding-top: 50px;
+        padding-bottom: 65px;
     }
 
     .detail-section {
-        padding: 72px 0;
+        padding: 70px 0;
     }
 
     .detail-section-heading h3 {
         font-size: 29px;
+    }
+
+    .contact-banner {
+        padding: 45px;
     }
 
     .projects-grid {
@@ -2374,37 +2390,31 @@ p {
 
 
 /* =====================================================
-   22. SHORT VIEWPORTS
+   23. SHORT VIEWPORTS
 ===================================================== */
 
 @media (min-width: 701px) and (max-height: 680px) {
 
     .home-section,
     .about-hero {
-        min-height: auto;
-        padding-top: 40px;
-        padding-bottom: 55px;
-    }
-
-    .home-layout {
-        padding-top: 20px;
-        padding-bottom: 35px;
+        min-height: 100%;
+        padding-top: 25px;
+        padding-bottom: 40px;
     }
 
     .about-hero-layout {
-        padding-top: 15px;
-        padding-bottom: 20px;
+        gap: 35px;
     }
 
     .about-hero-image-frame {
-        max-width: 300px;
+        max-width: 290px;
     }
 
 }
 
 
 /* =====================================================
-   23. SMALL MOBILE
+   24. SMALL MOBILE
 ===================================================== */
 
 @media (max-width: 380px) {
@@ -2413,7 +2423,7 @@ p {
         width: calc(100% - 32px);
     }
 
-    .home-content h1 {
+    .home-introduction h1 {
         font-size: 37px;
     }
 

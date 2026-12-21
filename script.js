@@ -1,73 +1,99 @@
 
 /* =====================================================
    YEFTA ASYEL PORTFOLIO
-   Horizontal Navigation & Interactions
+   Global Navigation & Nested Page Transitions
 ===================================================== */
 
 
 /* =====================================================
-   01. PAGE CONFIGURATION
+   01. ELEMENT REFERENCES
 ===================================================== */
 
+const pageViewport = document.getElementById("pageViewport");
 const pageTrack = document.getElementById("pageTrack");
+
+const globalFooter = document.getElementById("siteFooter");
+const footerContext = document.getElementById("footerContext");
+
+const aboutTrack = document.getElementById("aboutTrack");
+const aboutIntroduction = document.getElementById("aboutIntroduction");
+const aboutDetails = document.getElementById("aboutDetails");
+const detailsScroll = document.getElementById("detailsScroll");
 
 const pagePanels = [
     ...document.querySelectorAll(".page-panel")
 ];
 
-const pageMap = {
+
+/* Main pages occupy three horizontal positions. */
+
+const pageIndices = {
     home: 0,
     about: 1,
-    "about-details": 2,
-    projects: 3
+    projects: 2
 };
+
+const validRoutes = [
+    "home",
+    "about",
+    "about-details",
+    "projects"
+];
 
 const pageTitles = {
     home: "Yefta Asyel | Portfolio",
     about: "About | Yefta Asyel",
-    "about-details": "About Details | Yefta Asyel",
+    "about-details": "More of Me | Yefta Asyel",
     projects: "Projects | Yefta Asyel"
 };
 
+let currentRoute = "home";
 let currentPage = "home";
 
-const reducedMotionQuery = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-);
 
+/* =====================================================
+   02. ROUTE MANAGEMENT
+===================================================== */
 
-function getPageFromHash() {
+function getRouteFromHash() {
+
     const hash = window.location.hash.replace("#", "");
 
-    return Object.prototype.hasOwnProperty.call(pageMap, hash)
+    return validRoutes.includes(hash)
         ? hash
         : "home";
+
+}
+
+
+function getParentPage(route) {
+
+    if (route === "about-details") {
+        return "about";
+    }
+
+    return route;
+
+}
+
+
+function getPageIndex(page) {
+
+    return pageIndices[page] ?? 0;
+
 }
 
 
 /* =====================================================
-   02. PAGE TRANSITION
+   03. GLOBAL NAVIGATION STATE
 ===================================================== */
 
-function closeAllMenus() {
-    document.querySelectorAll(".nav-menu").forEach((menu) => {
-        menu.classList.remove("is-open");
-    });
-
-    document.querySelectorAll(".mobile-menu-toggle").forEach((button) => {
-        button.setAttribute("aria-expanded", "false");
-        button.setAttribute("aria-label", "Open navigation menu");
-    });
-}
-
-
-function updateNavigation(page) {
-    const activeNavigationPage =
-        page === "about-details" ? "about" : page;
+function updateMainNavigation(page) {
 
     document.querySelectorAll(".nav-link").forEach((link) => {
+
         const isActive =
-            link.dataset.pageTarget === activeNavigationPage;
+            link.dataset.routeTarget === page;
 
         link.classList.toggle("active", isActive);
 
@@ -76,13 +102,67 @@ function updateNavigation(page) {
         } else {
             link.removeAttribute("aria-current");
         }
+
     });
+
 }
 
 
-function updatePageAccessibility(activePanel) {
+function updateFooter(page) {
+
+    /*
+       Home does not have a footer.
+       About and Projects share one stationary footer.
+    */
+
+    if (globalFooter) {
+        globalFooter.hidden = page === "home";
+        globalFooter.setAttribute(
+            "aria-hidden",
+            String(page === "home")
+        );
+    }
+
+    if (footerContext) {
+
+        const labels = {
+            about: "About / Introduction",
+            projects: "Selected Projects"
+        };
+
+        footerContext.textContent = labels[page] || "";
+
+    }
+
+}
+
+
+/* =====================================================
+   04. HORIZONTAL PAGE TRANSITION
+===================================================== */
+
+function updateHorizontalPosition() {
+
+    if (!pageTrack || !pageViewport) {
+        return;
+    }
+
+    const index = getPageIndex(currentPage);
+
+    const offset = index * pageViewport.clientWidth;
+
+    pageTrack.style.transform =
+        `translate3d(-${offset}px, 0, 0)`;
+
+}
+
+
+function updateHorizontalAccessibility() {
+
     pagePanels.forEach((panel) => {
-        const isActive = panel === activePanel;
+
+        const isActive =
+            panel.dataset.page === currentPage;
 
         panel.inert = !isActive;
 
@@ -90,191 +170,104 @@ function updatePageAccessibility(activePanel) {
             "aria-hidden",
             String(!isActive)
         );
-    });
-}
 
-
-function navigateTo(
-    page,
-    {
-        pushHistory = true,
-        focusPage = true
-    } = {}
-) {
-
-    if (!Object.prototype.hasOwnProperty.call(pageMap, page)) {
-        return;
-    }
-
-    const targetPanel = pagePanels[pageMap[page]];
-
-    if (!targetPanel || !pageTrack) {
-        return;
-    }
-
-
-    /* Ignore a request to the current page */
-
-    if (page === currentPage) {
-        closeAllMenus();
-
-        if (page !== "about-details") {
-            targetPanel.scrollTop = 0;
-        }
-
-        return;
-    }
-
-
-    /* Update browser history */
-
-    if (pushHistory) {
-        history.pushState(
-            { page },
-            "",
-            `#${page}`
-        );
-    }
-
-
-    /* Reset target page scroll */
-
-    targetPanel.scrollTop = 0;
-
-
-    /* Update current state */
-
-    currentPage = page;
-
-    document.title = pageTitles[page];
-
-    pageTrack.style.setProperty(
-        "--page-index",
-        String(pageMap[page])
-    );
-
-
-    /* Update active navigation */
-
-    updateNavigation(page);
-
-
-    /* Close mobile navigation */
-
-    closeAllMenus();
-
-
-    /* Accessibility */
-
-    updatePageAccessibility(targetPanel);
-
-
-    /* Focus the destination panel */
-
-    if (focusPage) {
-        targetPanel.focus({
-            preventScroll: true
-        });
-    }
-
-}
-
-
-/* Initial route */
-
-function initializePageNavigation() {
-
-    if (!pageTrack || pagePanels.length !== 4) {
-        console.error(
-            "Portfolio navigation initialization failed: expected four page panels."
-        );
-
-        return;
-    }
-
-    const initialPage = getPageFromHash();
-
-    currentPage = initialPage;
-
-    pageTrack.style.setProperty(
-        "--page-index",
-        String(pageMap[initialPage])
-    );
-
-    document.title = pageTitles[initialPage];
-
-    const initialPanel = pagePanels[pageMap[initialPage]];
-
-    updateNavigation(initialPage);
-    updatePageAccessibility(initialPanel);
-
-    initialPanel.scrollTop = 0;
-
-    /* Normalize the initial URL */
-
-    if (window.location.hash !== `#${initialPage}`) {
-        history.replaceState(
-            { page: initialPage },
-            "",
-            `#${initialPage}`
-        );
-    }
-
-}
-
-
-initializePageNavigation();
-
-
-/* =====================================================
-   03. PAGE NAVIGATION CLICK HANDLING
-===================================================== */
-
-document.addEventListener("click", (event) => {
-
-    const navigationTrigger = event.target.closest(
-        "[data-page-target]"
-    );
-
-    if (!navigationTrigger) {
-        return;
-    }
-
-    event.preventDefault();
-
-    const destination = navigationTrigger.dataset.pageTarget;
-
-    navigateTo(destination);
-
-});
-
-
-/* =====================================================
-   04. BROWSER BACK / FORWARD
-===================================================== */
-
-window.addEventListener("popstate", () => {
-
-    const destination = getPageFromHash();
-
-    navigateTo(destination, {
-        pushHistory: false,
-        focusPage: true
     });
 
-});
+}
 
 
 /* =====================================================
-   05. MOBILE NAVIGATION
+   05. VERTICAL ABOUT TRANSITION
 ===================================================== */
+
+function updateAboutView(view) {
+
+    if (!aboutTrack || !aboutIntroduction || !aboutDetails) {
+        return;
+    }
+
+    const showDetails = view === "details";
+
+
+    /*
+       The details view is physically located below
+       the introduction view.
+
+       More of Me:
+       Move the vertical track upward to reveal Details.
+
+       Back to Introduction:
+       Return the track to its original position.
+    */
+
+    aboutTrack.style.transform = showDetails
+        ? "translate3d(0, -50%, 0)"
+        : "translate3d(0, 0, 0)";
+
+
+    /* Manage keyboard and screen-reader accessibility */
+
+    aboutIntroduction.inert = showDetails;
+    aboutDetails.inert = !showDetails;
+
+    aboutIntroduction.setAttribute(
+        "aria-hidden",
+        String(showDetails)
+    );
+
+    aboutDetails.setAttribute(
+        "aria-hidden",
+        String(!showDetails)
+    );
+
+
+    /* Reset the destination view */
+
+    if (showDetails && detailsScroll) {
+        detailsScroll.scrollTop = 0;
+    }
+
+    if (!showDetails && aboutIntroduction) {
+        aboutIntroduction.scrollTop = 0;
+    }
+
+}
+
+
+/* =====================================================
+   06. MOBILE MENU
+===================================================== */
+
+function closeAllMenus() {
+
+    document.querySelectorAll(".nav-menu").forEach((menu) => {
+        menu.classList.remove("is-open");
+    });
+
+    document.querySelectorAll(".mobile-menu-toggle").forEach((button) => {
+
+        button.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        button.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
+    });
+
+}
+
+
+/* Hamburger buttons */
 
 document.querySelectorAll(".mobile-menu-toggle").forEach((button) => {
 
     button.addEventListener("click", () => {
 
         const menuId = button.getAttribute("aria-controls");
-
         const menu = document.getElementById(menuId);
 
         if (!menu) {
@@ -298,24 +291,21 @@ document.querySelectorAll(".mobile-menu-toggle").forEach((button) => {
 });
 
 
-/* Close menu when clicking outside */
+/* Close menu on outside click */
 
 document.addEventListener("click", (event) => {
 
-    const clickedMenu = event.target.closest(".nav-menu");
+    const insideMenu = event.target.closest(".nav-menu");
+    const insideToggle = event.target.closest(".mobile-menu-toggle");
 
-    const clickedToggle = event.target.closest(
-        ".mobile-menu-toggle"
-    );
-
-    if (!clickedMenu && !clickedToggle) {
+    if (!insideMenu && !insideToggle) {
         closeAllMenus();
     }
 
 });
 
 
-/* Escape closes mobile menu */
+/* Close menu with Escape */
 
 document.addEventListener("keydown", (event) => {
 
@@ -326,19 +316,437 @@ document.addEventListener("keydown", (event) => {
 });
 
 
-/* Reset mobile menu on desktop */
+/* =====================================================
+   07. APPLY ROUTE
+===================================================== */
 
-window.addEventListener("resize", () => {
+function applyRoute(
+    route,
+    {
+        pushHistory = false,
+        focusDestination = false
+    } = {}
+) {
 
-    if (window.innerWidth > 700) {
-        closeAllMenus();
+    if (!validRoutes.includes(route)) {
+        return;
+    }
+
+    const destinationPage = getParentPage(route);
+
+    const routeChanged = route !== currentRoute;
+    const pageChanged = destinationPage !== currentPage;
+
+
+    /* Avoid unnecessary history entries */
+
+    if (!routeChanged && !pageChanged) {
+        return;
+    }
+
+
+    /* Update browser history */
+
+    if (pushHistory) {
+
+        history.pushState(
+            { route },
+            "",
+            `#${route}`
+        );
+
+    }
+
+
+    /* Update application state */
+
+    currentRoute = route;
+    currentPage = destinationPage;
+
+
+    /* Update page title */
+
+    document.title = pageTitles[route];
+
+
+    /* Update the horizontal page position */
+
+    updateHorizontalPosition();
+
+
+    /* Update the navigation state */
+
+    updateMainNavigation(destinationPage);
+
+
+    /* Update stationary footer */
+
+    updateFooter(destinationPage);
+
+
+    /* Update accessibility of horizontal pages */
+
+    updateHorizontalAccessibility();
+
+
+    /* Update vertical About state */
+
+    updateAboutView(
+        route === "about-details" ? "details" : "intro"
+    );
+
+
+    /* Close mobile navigation */
+
+    closeAllMenus();
+
+
+    /* Move focus to the active content */
+
+    if (focusDestination) {
+
+        let destination;
+
+        if (route === "about-details") {
+            destination = aboutDetails;
+        } else {
+            destination = pagePanels[getPageIndex(destinationPage)];
+        }
+
+        destination?.focus({
+            preventScroll: true
+        });
+
+    }
+
+}
+
+
+/* =====================================================
+   08. INITIALIZE APPLICATION
+===================================================== */
+
+function initializeApplication() {
+
+    if (
+        !pageViewport ||
+        !pageTrack ||
+        pagePanels.length !== 3 ||
+        !aboutTrack
+    ) {
+
+        console.error(
+            "Portfolio initialization failed. Check the page structure."
+        );
+
+        return;
+
+    }
+
+    const initialRoute = getRouteFromHash();
+
+    currentRoute = initialRoute;
+    currentPage = getParentPage(initialRoute);
+
+
+    /* Normalize the initial URL */
+
+    if (window.location.hash !== `#${initialRoute}`) {
+
+        history.replaceState(
+            { route: initialRoute },
+            "",
+            `#${initialRoute}`
+        );
+
+    }
+
+
+    document.title = pageTitles[initialRoute];
+
+    updateHorizontalPosition();
+    updateMainNavigation(currentPage);
+    updateFooter(currentPage);
+    updateHorizontalAccessibility();
+
+    updateAboutView(
+        initialRoute === "about-details" ? "details" : "intro"
+    );
+
+}
+
+
+initializeApplication();
+
+
+/* =====================================================
+   09. HANDLE NAVIGATION ACTIONS
+===================================================== */
+
+document.addEventListener("click", (event) => {
+
+
+    /* Main page navigation */
+
+    const routeTrigger = event.target.closest(
+        "[data-route-target]"
+    );
+
+    if (routeTrigger) {
+
+        event.preventDefault();
+
+        const destination = routeTrigger.dataset.routeTarget;
+
+        applyRoute(destination, {
+            pushHistory: true,
+            focusDestination: true
+        });
+
+        return;
+
+    }
+
+
+    /* Nested About navigation */
+
+    const aboutTrigger = event.target.closest(
+        "[data-about-view]"
+    );
+
+    if (aboutTrigger) {
+
+        event.preventDefault();
+
+        if (currentPage !== "about") {
+            return;
+        }
+
+        const destination =
+            aboutTrigger.dataset.aboutView === "details"
+                ? "about-details"
+                : "about";
+
+        applyRoute(destination, {
+            pushHistory: true,
+            focusDestination: true
+        });
+
     }
 
 });
 
 
 /* =====================================================
-   06. THEME MANAGEMENT
+   10. BROWSER BACK & FORWARD
+===================================================== */
+
+window.addEventListener("popstate", () => {
+
+    const destination = getRouteFromHash();
+
+    applyRoute(destination, {
+        pushHistory: false,
+        focusDestination: true
+    });
+
+});
+
+
+/* Handle manually changed hash */
+
+window.addEventListener("hashchange", () => {
+
+    const destination = getRouteFromHash();
+
+    if (destination !== currentRoute) {
+
+        applyRoute(destination, {
+            pushHistory: false,
+            focusDestination: true
+        });
+
+    }
+
+});
+
+
+/* Recalculate horizontal position when window changes */
+
+window.addEventListener("resize", () => {
+
+    updateHorizontalPosition();
+
+    closeAllMenus();
+
+});
+
+
+/* =====================================================
+   11. ABOUT DETAILS ANCHOR NAVIGATION
+===================================================== */
+
+const aboutAnchorLinks = document.querySelectorAll(
+    "[data-scroll-target]"
+);
+
+const aboutSections = [
+    ...document.querySelectorAll(
+        "#aboutDetails .detail-section[id]"
+    )
+];
+
+
+function updateActiveAboutAnchor(sectionId) {
+
+    aboutAnchorLinks.forEach((link) => {
+
+        const isActive =
+            link.dataset.scrollTarget === sectionId;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+}
+
+
+/* Navigate to About subsection */
+
+aboutAnchorLinks.forEach((link) => {
+
+    link.addEventListener("click", () => {
+
+        if (
+            currentRoute !== "about-details" ||
+            !detailsScroll
+        ) {
+            return;
+        }
+
+        const targetId = link.dataset.scrollTarget;
+        const target = document.getElementById(targetId);
+
+        if (!target) {
+            console.warn(
+                `About subsection not found: ${targetId}`
+            );
+
+            return;
+        }
+
+
+        const scrollRect = detailsScroll.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+
+        const stickyNav = detailsScroll.querySelector(
+            ".details-anchor-nav"
+        );
+
+        const stickyOffset = stickyNav
+            ? stickyNav.offsetHeight
+            : 0;
+
+        const targetPosition =
+            detailsScroll.scrollTop +
+            targetRect.top -
+            scrollRect.top -
+            stickyOffset -
+            10;
+
+
+        detailsScroll.scrollTo({
+
+            top: Math.max(0, targetPosition),
+
+            behavior: window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+                ? "auto"
+                : "smooth"
+
+        });
+
+
+        updateActiveAboutAnchor(targetId);
+
+    });
+
+});
+
+
+/* =====================================================
+   12. ABOUT ACTIVE SUBSECTION ON SCROLL
+===================================================== */
+
+function updateAboutAnchorOnScroll() {
+
+    if (
+        currentRoute !== "about-details" ||
+        !detailsScroll
+    ) {
+        return;
+    }
+
+    const scrollRect = detailsScroll.getBoundingClientRect();
+
+    const activationPoint =
+        scrollRect.top +
+        (
+            detailsScroll.querySelector(".details-anchor-nav")?.offsetHeight || 0
+        ) +
+        30;
+
+    let activeSection = aboutSections[0];
+
+
+    aboutSections.forEach((section) => {
+
+        const sectionRect = section.getBoundingClientRect();
+
+        if (sectionRect.top <= activationPoint) {
+            activeSection = section;
+        }
+
+    });
+
+
+    /* Make Contact active at the end of the page */
+
+    const isAtBottom =
+        detailsScroll.scrollTop + detailsScroll.clientHeight >=
+        detailsScroll.scrollHeight - 10;
+
+    if (isAtBottom && aboutSections.length > 0) {
+
+        activeSection =
+            aboutSections[aboutSections.length - 1];
+
+    }
+
+
+    if (activeSection) {
+        updateActiveAboutAnchor(activeSection.id);
+    }
+
+}
+
+
+detailsScroll?.addEventListener(
+    "scroll",
+    updateAboutAnchorOnScroll,
+    { passive: true }
+);
+
+
+/* =====================================================
+   13. THEME MANAGEMENT
 ===================================================== */
 
 const themeButtons = document.querySelectorAll(
@@ -370,7 +778,7 @@ function saveTheme(theme) {
     try {
         localStorage.setItem("portfolio-theme", theme);
     } catch (error) {
-        // Theme remains functional during the current session.
+        // Theme remains available for the current session.
     }
 
 }
@@ -381,7 +789,10 @@ function setTheme(theme) {
     const selectedTheme =
         theme === "dark" ? "dark" : "light";
 
-    rootThemeUpdate(selectedTheme);
+    document.documentElement.setAttribute(
+        "data-theme",
+        selectedTheme
+    );
 
     const isDark = selectedTheme === "dark";
 
@@ -399,21 +810,12 @@ function setTheme(theme) {
 
     });
 
-    if (themeMeta) {
-        themeMeta.setAttribute(
-            "content",
-            isDark ? "#0B1220" : "#F8FAFC"
-        );
-    }
 
-}
-
-
-function rootThemeUpdate(theme) {
-    document.documentElement.setAttribute(
-        "data-theme",
-        theme
+    themeMeta?.setAttribute(
+        "content",
+        isDark ? "#0B1220" : "#F8FAFC"
     );
+
 }
 
 
@@ -431,7 +833,7 @@ const initialTheme =
 setTheme(initialTheme);
 
 
-/* Every theme button controls the same global theme */
+/* All theme buttons share the same theme */
 
 themeButtons.forEach((button) => {
 
@@ -451,7 +853,8 @@ themeButtons.forEach((button) => {
 });
 
 
-/* Follow system theme if there is no manual preference */
+/* Automatically follow system theme when no manual
+   preference has been saved. */
 
 systemThemePreference.addEventListener("change", (event) => {
 
@@ -468,144 +871,7 @@ systemThemePreference.addEventListener("change", (event) => {
 
 
 /* =====================================================
-   07. ABOUT DETAILS ANCHOR NAVIGATION
-===================================================== */
-
-const detailsPanel = document.getElementById(
-    "page-about-details"
-);
-
-const aboutAnchorLinks = document.querySelectorAll(
-    "[data-scroll-target]"
-);
-
-const aboutSections = [
-    ...document.querySelectorAll(
-        "#page-about-details .detail-section[id]"
-    )
-];
-
-
-function updateActiveAboutAnchor(sectionId) {
-
-    aboutAnchorLinks.forEach((link) => {
-
-        const isActive =
-            link.dataset.scrollTarget === sectionId;
-
-        link.classList.toggle("active", isActive);
-
-        if (isActive) {
-            link.setAttribute("aria-current", "location");
-        } else {
-            link.removeAttribute("aria-current");
-        }
-
-    });
-
-}
-
-
-/* Scroll to About subsection */
-
-aboutAnchorLinks.forEach((link) => {
-
-    link.addEventListener("click", (event) => {
-
-        event.preventDefault();
-
-        if (!detailsPanel || currentPage !== "about-details") {
-            return;
-        }
-
-        const sectionId = link.dataset.scrollTarget;
-
-        const target = document.getElementById(sectionId);
-
-        if (!target) {
-            console.warn(`About section not found: ${sectionId}`);
-            return;
-        }
-
-        const panelRect = detailsPanel.getBoundingClientRect();
-
-        const targetRect = target.getBoundingClientRect();
-
-        const stickyOffset =
-            window.innerWidth > 700 ? 170 : 155;
-
-        const targetPosition =
-            detailsPanel.scrollTop +
-            targetRect.top -
-            panelRect.top -
-            stickyOffset;
-
-        detailsPanel.scrollTo({
-            top: Math.max(0, targetPosition),
-            behavior: reducedMotionQuery.matches ? "auto" : "smooth"
-        });
-
-        updateActiveAboutAnchor(sectionId);
-
-    });
-
-});
-
-
-/* Update active subsection as the user scrolls */
-
-function updateAboutAnchorOnScroll() {
-
-    if (!detailsPanel || currentPage !== "about-details") {
-        return;
-    }
-
-    const panelTop = detailsPanel.getBoundingClientRect().top;
-
-    const activationPoint =
-        panelTop + (
-            window.innerWidth > 700 ? 190 : 175
-        );
-
-    let activeSection = aboutSections[0];
-
-    aboutSections.forEach((section) => {
-
-        const rect = section.getBoundingClientRect();
-
-        if (rect.top <= activationPoint) {
-            activeSection = section;
-        }
-
-    });
-
-
-    /* Select the last section when reaching the bottom */
-
-    const isAtBottom =
-        detailsPanel.scrollTop + detailsPanel.clientHeight >=
-        detailsPanel.scrollHeight - 10;
-
-    if (isAtBottom && aboutSections.length > 0) {
-        activeSection = aboutSections[aboutSections.length - 1];
-    }
-
-    if (activeSection) {
-        updateActiveAboutAnchor(activeSection.id);
-    }
-
-}
-
-
-detailsPanel?.addEventListener(
-    "scroll",
-    updateAboutAnchorOnScroll,
-    { passive: true }
-);
-
-
-/* =====================================================
-   08. PROFILE IMAGE FALLBACK
+   14. PROFILE IMAGE FALLBACK
 ===================================================== */
 
 function setupProfileImage(image) {
@@ -636,11 +902,10 @@ function setupProfileImage(image) {
 
 
     image.addEventListener("load", showImage);
-
     image.addEventListener("error", hideImage);
 
 
-    /* Cached image support */
+    /* Handle cached image */
 
     if (image.complete && image.naturalWidth > 0) {
         showImage();
@@ -649,7 +914,7 @@ function setupProfileImage(image) {
 }
 
 
-/* Apply to every profile photo */
+/* Both Home and About use the same photo */
 
 document.querySelectorAll("[data-profile-image]").forEach((image) => {
     setupProfileImage(image);
@@ -657,26 +922,18 @@ document.querySelectorAll("[data-profile-image]").forEach((image) => {
 
 
 /* =====================================================
-   09. COPYRIGHT YEAR
+   15. COPYRIGHT YEAR
 ===================================================== */
 
 document.querySelectorAll("[data-current-year]").forEach((element) => {
+
     element.textContent = new Date().getFullYear();
+
 });
 
 
 /* =====================================================
-   10. INITIAL ACCESSIBILITY STATE
+   16. INITIAL ACTIVE ABOUT ANCHOR
 ===================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    updateNavigation(currentPage);
-
-    const activePanel = pagePanels[pageMap[currentPage]];
-
-    if (activePanel) {
-        updatePageAccessibility(activePanel);
-    }
-
-});
+updateActiveAboutAnchor("education");
