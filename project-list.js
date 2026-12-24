@@ -4,16 +4,19 @@ const PROJECT_LIST = {
     title: "PrintOrder",
     category: "FEATURED PROJECT",
     description: "Privacy-oriented self-service printing platform.",
+    thumbnail: "assets/proj-printorder.webp",
   },
   bookroom: {
     title: "PLN Booking Room System",
     category: "INTERNSHIP PROJECT",
     description: "Room booking with a visual timeline and approval workflow.",
+    thumbnail: "assets/proj-book.webp",
   },
   aclapboard: {
     title: "Assetto Corsa Lap Board",
     category: "OPEN SOURCE TEMPLATE",
     description: "Public lap time archive for Assetto Corsa.",
+    thumbnail: "assets/proj-laparchive.webp",
   },
   gamepadtweaks: {
     title: "GamepadTweaks",

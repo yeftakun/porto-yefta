@@ -1295,6 +1295,7 @@ function updateGalleryItem(index) {
   image.hidden = true;
 
   placeholder.hidden = false;
+  placeholder.classList.remove("is-loading");
 
   /* Placeholder content */
 
@@ -1319,11 +1320,14 @@ function updateGalleryItem(index) {
   if (item.src) {
     image.alt = item.caption;
 
+    placeholder.classList.add("is-loading");
+
     image.onload = () => {
       image.hidden = false;
       image.classList.add("is-loaded");
 
       placeholder.hidden = true;
+      placeholder.classList.remove("is-loading");
     };
 
     image.onerror = () => {
@@ -1332,6 +1336,7 @@ function updateGalleryItem(index) {
       image.classList.remove("is-loaded");
 
       placeholder.hidden = false;
+      placeholder.classList.remove("is-loading");
     };
 
     image.hidden = false;
@@ -1362,6 +1367,30 @@ function updateGalleryItem(index) {
     nextButton.disabled = !canNavigate;
   }
 }
+
+function preloadProjectThumbnails() {
+  document.querySelectorAll("[data-project-id]").forEach((card) => {
+    const thumbnailUrl = PROJECT_LIST[card.dataset.projectId]?.thumbnail;
+    const visual = card.querySelector(".project-visual");
+
+    if (!thumbnailUrl || !visual) {
+      return;
+    }
+
+    const image = new Image();
+    const finishLoading = () => visual.classList.remove("is-loading");
+
+    image.onload = finishLoading;
+    image.onerror = finishLoading;
+    image.src = thumbnailUrl;
+
+    if (image.complete) {
+      finishLoading();
+    }
+  });
+}
+
+preloadProjectThumbnails();
 
 function changeGallery(direction) {
   if (!modalIsOpen) {

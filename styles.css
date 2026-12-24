@@ -2059,6 +2059,27 @@ p {
     var(--surface-secondary);
 }
 
+.project-visual.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    105deg,
+    var(--surface-secondary) 25%,
+    var(--surface-tertiary) 40%,
+    var(--surface-secondary) 55%
+  );
+  background-size: 220% 100%;
+  animation: project-skeleton-shimmer 1.35s ease-in-out infinite;
+  transform: none;
+  pointer-events: none;
+}
+
 .project-visual-index {
   position: absolute;
   top: 18px;
@@ -2731,6 +2752,51 @@ p {
   background:
     radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 56%),
     linear-gradient(135deg, var(--surface-secondary), var(--surface-tertiary));
+}
+
+.gallery-placeholder.is-loading {
+  background: linear-gradient(
+    105deg,
+    var(--surface-secondary) 25%,
+    var(--surface-tertiary) 40%,
+    var(--surface-secondary) 55%
+  );
+  background-size: 220% 100%;
+  animation: project-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.gallery-placeholder.is-loading > * {
+  visibility: hidden;
+}
+
+.gallery-placeholder.is-loading::after {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: gallery-loading-spin 0.8s linear infinite;
+}
+
+@keyframes project-skeleton-shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes gallery-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-visual.is-loading::after,
+  .gallery-placeholder.is-loading,
+  .gallery-placeholder.is-loading::after {
+    animation: none;
+  }
 }
 
 .gallery-placeholder-icon {
