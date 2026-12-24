@@ -630,6 +630,10 @@ p {
     overflow: hidden;
 }
 
+.home-content {
+    height: 100%;
+}
+
 .home-layout {
     display: grid;
     grid-template-columns: 1fr;
