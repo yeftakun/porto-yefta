@@ -960,15 +960,47 @@ function updateActiveAboutAnchor(sectionId) {
 
         const isActive =
             link.dataset.scrollTarget === sectionId;
+        const wasActive = link.classList.contains("active");
 
         link.classList.toggle("active", isActive);
 
         if (isActive) {
             link.setAttribute("aria-current", "location");
+            if (!wasActive) {
+                centerActiveAboutAnchor(link);
+            }
         } else {
             link.removeAttribute("aria-current");
         }
 
+    });
+
+}
+
+
+function centerActiveAboutAnchor(link) {
+
+    if (window.innerWidth > 700) {
+        return;
+    }
+
+    const container = link.closest(".anchor-nav-links");
+
+    if (!container) {
+        return;
+    }
+
+    const linkRect = link.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    const left =
+        container.scrollLeft +
+        linkRect.left -
+        containerRect.left -
+        (container.clientWidth - linkRect.width) / 2;
+
+    container.scrollTo({
+        left,
+        behavior: reducedMotionQuery.matches ? "auto" : "smooth"
     });
 
 }

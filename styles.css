@@ -1362,6 +1362,33 @@ p {
   border-color: var(--border);
 }
 
+@media (max-width: 700px) {
+  .details-anchor-nav {
+    padding: 8px 0;
+  }
+
+  .anchor-nav-label {
+    display: none;
+  }
+
+  .anchor-nav-links {
+    gap: 5px;
+    padding-bottom: 0;
+    scroll-padding-inline: 10px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .about-anchor-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    scroll-snap-align: center;
+  }
+}
+
 /* =====================================================
    12. ABOUT DETAILS SECTION SYSTEM
 ===================================================== */
