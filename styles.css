@@ -2002,6 +2002,8 @@ p {
 
 .project-visual::before,
 .project-visual::after {
+  display: none;
+
   content: "";
 
   position: absolute;
@@ -2038,31 +2040,22 @@ p {
 
 .project-visual-one {
   background:
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(37, 99, 235, 0.12),
-      transparent 55%
-    ),
+    linear-gradient(rgba(8, 15, 32, 0.28), rgba(8, 15, 32, 0.48)),
+    url("assets/proj-printorder.webp") center / cover no-repeat,
     var(--surface-secondary);
 }
 
 .project-visual-two {
   background:
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(16, 185, 129, 0.11),
-      transparent 55%
-    ),
+    linear-gradient(rgba(8, 15, 32, 0.22), rgba(8, 15, 32, 0.42)),
+    url("assets/proj-book.webp") center / cover no-repeat,
     var(--surface-secondary);
 }
 
 .project-visual-three {
   background:
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(139, 92, 246, 0.12),
-      transparent 55%
-    ),
+    linear-gradient(rgba(8, 15, 32, 0.28), rgba(8, 15, 32, 0.5)),
+    url("assets/proj-laparchive.webp") center / cover no-repeat,
     var(--surface-secondary);
 }
 
@@ -2078,13 +2071,10 @@ p {
 }
 
 .project-visual-content {
+  display: none;
+
   position: relative;
   z-index: 1;
-
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 9px;
 }
 
 .project-visual-label {

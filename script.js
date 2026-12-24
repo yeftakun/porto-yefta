@@ -2114,13 +2114,6 @@ function openProjectModal(projectId, triggerElement) {
     renderProjectModal(project);
 
 
-    /* Reset modal scroll */
-
-    if (projectModalScroll) {
-        projectModalScroll.scrollTop = 0;
-    }
-
-
     /* Activate modal */
 
     clearTimeout(modalCloseTimer);
@@ -2142,6 +2135,11 @@ function openProjectModal(projectId, triggerElement) {
     requestAnimationFrame(() => {
 
         requestAnimationFrame(() => {
+
+            /* Start each project detail at the top after it is visible. */
+            if (projectModalScroll) {
+                projectModalScroll.scrollTop = 0;
+            }
 
             projectModal.classList.add("is-open");
 
