@@ -50,7 +50,7 @@ const PROJECT_DETAILS = {
           "The client pairs with a partner account, detects local printers and SumatraPDF for silent printing, displays status and notifications, and supports searching, filtering, printing, rejecting, and retrying jobs.",
       },
 
-      { 
+      {
         title: "Partner Web Portal",
         description:
           "The portal provides an overview, billing and order history, shop and QR settings, services and pricing, account/PIN management, help, and a client download link.",
@@ -101,7 +101,7 @@ const PROJECT_DETAILS = {
 
     links: {
       github: "https://github.com/yeftakun/PrintOrder",
-      demo: "https://printorder.web.id",
+      demo: "https://youtu.be/zc-elQ7Lr0s",
     },
   },
 
@@ -153,8 +153,7 @@ const PROJECT_DETAILS = {
       },
       {
         title: "Responsive Design",
-        description:
-          "Adapts the interface layout for different screen sizes.",
+        description: "Adapts the interface layout for different screen sizes.",
       },
       {
         title: "Booking Notifications",
@@ -245,9 +244,9 @@ const PROJECT_DETAILS = {
     ],
 
     contributions: [
-        "Designed and developed the Astro, JavaScript, and CSS web template for an Assetto Corsa lap archive (178 commits in the repository).",
-        "Built the .NET 8 LapUpdater companion app so users can update their lap times without manually editing files.",
-        "Created the GitHub Actions workflow, batch conversion and sync scripts, README documentation, and template releases."
+      "Designed and developed the Astro, JavaScript, and CSS web template for an Assetto Corsa lap archive (178 commits in the repository).",
+      "Built the .NET 8 LapUpdater companion app so users can update their lap times without manually editing files.",
+      "Created the GitHub Actions workflow, batch conversion and sync scripts, README documentation, and template releases.",
     ],
 
     technologies: [
@@ -343,9 +342,8 @@ const PROJECT_DETAILS = {
     ],
 
     technologies: [
-      { name: "Lua", icon: "" },
-      { name: "Custom Shaders Patch (CSP)", icon: "" },
-      { name: "INI configuration", icon: "" },
+      { name: "Lua", icon: "https://cdn.simpleicons.org/lua/2C2D72" },
+      { name: "Custom Shaders Patch (CSP)", icon: "assets/icons/csp.svg" },
     ],
 
     gallery: [],
@@ -372,7 +370,7 @@ const PROJECT_DETAILS = {
     ],
 
     problem: [
-      "The project presents a way to keep important driving information in a clearly visible area, including on a separate screen. The layout editor lets users choose and arrange the data they need; the documentation does not describe the previous workflow in more detail.",
+      "The project presents a way to keep important driving information in a clearly visible area, including on a separate screen. The layout editor lets users choose and arrange the data they need.",
     ],
 
     solution: [
@@ -423,15 +421,21 @@ const PROJECT_DETAILS = {
     ],
 
     technologies: [
-      { name: "React", icon: "" },
-      { name: "TypeScript", icon: "" },
-      { name: "Vite", icon: "" },
-      { name: "Zustand", icon: "" },
-      { name: "Node.js", icon: "" },
-      { name: "C# / .NET 8", icon: "" },
-      { name: "Python", icon: "" },
-      { name: "Server-Sent Events", icon: "" },
-      { name: "Windows Forms", icon: "" },
+      { name: "React", icon: "https://cdn.simpleicons.org/react/61DAFB" },
+      {
+        name: "TypeScript",
+        icon: "https://cdn.simpleicons.org/typescript/3178C6",
+      },
+      { name: "Vite", icon: "https://cdn.simpleicons.org/vite/646CFF" },
+      { name: "Zustand", icon: "https://cdn.simpleicons.org/zustand/443E38" },
+      { name: "Node.js", icon: "https://cdn.simpleicons.org/nodedotjs/339933" },
+      {
+        name: "C# / .NET 8",
+        icon: "https://cdn.simpleicons.org/dotnet/512BD4",
+      },
+      { name: "Python", icon: "https://cdn.simpleicons.org/python/3776AB" },
+      { name: "Server-Sent Events", icon: "assets/icons/sse.svg" },
+      { name: "Windows Forms", icon: "assets/icons/windows-forms.svg" },
     ],
 
     gallery: [
@@ -451,7 +455,456 @@ const PROJECT_DETAILS = {
 
     links: {
       github: "https://github.com/yeftakun/ac-hud",
-      demo: "https://yeftakun.github.io/ac-hud",
+      download: "https://yeftakun.github.io/ac-hud",
+    },
+  },
+
+  keyptzdesktop: {
+    id: "keyptz-desktop",
+    title: "keyPTZ-desktop",
+    subtitle:
+      "A Windows utility that maps keyboard input to a virtual Xbox 360 controller for PTZ camera control in vMix.",
+    category: "DESKTOP SOFTWARE",
+    tags: ["Windows Application", "Input Mapping"],
+
+    overview: [
+      "keyPTZ-desktop lets operators control PTZ cameras in vMix with a keyboard by presenting keyboard input as a virtual Xbox 360 controller.",
+      "The application runs in the system tray and supports using a keyboard and a physical gamepad at the same time.",
+    ],
+
+    problem: [
+      "The project addresses the need to control PTZ cameras in vMix using a keyboard as a controller input source. The documentation does not describe the previous workflow or its limitations in more detail.",
+    ],
+
+    solution: [
+      "The application reads configured keys and sends button, trigger, and analog axis input to a virtual Xbox 360 controller through ViGEm.",
+      "Physical gamepad input is combined with virtual controller input so both can be used together.",
+      "Operators can configure mappings, modifier keys, boost, Hold/Cruise, keyboard blocking, and profiles through the system tray configuration editor.",
+      "The installer checks for the ViGEmBus driver and offers to install it. The documentation recommends starting keyPTZ before vMix and closing it after vMix has shut down.",
+    ],
+
+    features: [
+      {
+        title: "Keyboard-to-Virtual-Controller Mapping",
+        description:
+          "Maps keyboard keys to buttons, triggers, and analog axes on a virtual Xbox 360 controller for PTZ control shortcuts in vMix.",
+      },
+      {
+        title: "Keyboard and Physical Gamepad",
+        description:
+          "Combines keyboard input on the virtual controller with buttons, triggers, and axes from a physical gamepad.",
+      },
+      {
+        title: "Modifier and Boost",
+        description:
+          "Uses modifier keys to activate keyboard input and boost keys to apply a multiplier to mapped input.",
+      },
+      {
+        title: "Hold/Cruise Controls",
+        description:
+          "Enables Hold/Cruise options directly from the application settings.",
+      },
+      {
+        title: "Keyboard Key Blocking",
+        description:
+          "Choose whether mapped keys are always blocked, blocked only while a modifier is active, or left unblocked.",
+      },
+      {
+        title: "Configuration Editor and Profiles",
+        description:
+          "Capture keys directly in the editor, change mappings and analog values, save the active configuration, and create or load profiles.",
+      },
+      {
+        title: "System Tray Operation",
+        description:
+          "Open the configuration editor or exit the application from the tray menu.",
+      },
+    ],
+
+    contributions: [
+      "Developed the .NET Windows Forms desktop application to read keyboard input and send virtual Xbox 360 controller reports.",
+      "Built physical and virtual input integration, the mapping and profile editor, and settings for modifiers, boost, Hold/Cruise, and key blocking.",
+      "Prepared a Windows installer that checks for the ViGEmBus prerequisite.",
+    ],
+
+    technologies: [
+      { name: "C#", icon: "https://cdn.simpleicons.org/csharp/512BD4" },
+      { name: ".NET 8", icon: "https://cdn.simpleicons.org/dotnet/512BD4" },
+      { name: "Windows Forms", icon: "assets/icons/windows-forms.svg" },
+      { name: "ViGEm Client", icon: "assets/icons/game-controller.svg" },
+      { name: "ViGEmBus", icon: "assets/icons/game-controller.svg" },
+      {
+        name: "Newtonsoft.Json",
+        icon: "https://cdn.simpleicons.org/json/000000",
+      },
+    ],
+
+    gallery: [],
+
+    links: {
+      github: "https://github.com/yeftakun/keyptz-desktop",
+      demo: "",
+      download: "https://yeftakun.github.io/keyptz-desktop/",
+    },
+  },
+
+  miawshare: {
+    id: "miawshare",
+    title: "MiawShare",
+    subtitle:
+      "A community image-sharing platform with user accounts, post interactions, and moderation tools.",
+    category: "WEB APPLICATION",
+    tags: [
+      "Academic Project",
+      "Native PHP / No Framework",
+      "Backend Development",
+    ],
+
+    overview: [
+      "MiawShare is a community platform for sharing and discovering images and user-created work.",
+      "This group project was developed for a Web Development course. It uses HTML, CSS, JavaScript, PHP, and MySQL without a framework, as required by the assignment.",
+    ],
+
+    problem: [
+      "The project explores building a simple community web platform where users can share images, discover posts, and interact. The repository does not provide more specific user research or problem requirements.",
+    ],
+
+    solution: [
+      "Users can register, verify their accounts with a one-time password sent by a Telegram bot, and upload images with a title and description.",
+      "The home page displays posts. Users can search by title, description, username, or profile name, and can like or report posts.",
+      "The admin panel supports user, post, and report management, as well as content detection settings. Optional image detection calls an external API service rather than a model hosted in MiawShare.",
+      "Backup and restore features help archive post data and images.",
+    ],
+
+    features: [
+      {
+        title: "Registration and OTP Verification",
+        description:
+          "Users register with account details and a Telegram Chat ID, then enter the OTP sent by the bot to activate their account.",
+      },
+      {
+        title: "Image Sharing",
+        description:
+          "Registered users can upload images with a title and description to publish them as community posts.",
+      },
+      {
+        title: "Post Search",
+        description:
+          "Search posts by title, description, username, or profile name.",
+      },
+      {
+        title: "Likes and Reports",
+        description:
+          "Users can like posts and report images they consider inappropriate.",
+      },
+      {
+        title: "Admin Moderation",
+        description:
+          "Admins can manage accounts and posts, review reports, and use optional content detection connected to an external API.",
+      },
+      {
+        title: "Backup and Restore",
+        description:
+          "Archive post data and images in a ZIP file, then restore them from an archive.",
+      },
+    ],
+
+    contributions: [
+      "The repository README identifies Yefta Asyel as a Backend contributor to this group project.",
+      "The backend scope visible in the repository includes account and OTP flows, post processing, search, likes and reports, and admin functions connected to MySQL.",
+    ],
+
+    technologies: [
+      { name: "HTML", icon: "https://cdn.simpleicons.org/html5/E34F26" },
+      { name: "CSS", icon: "https://cdn.simpleicons.org/css3/1572B6" },
+      {
+        name: "JavaScript (Vanilla)",
+        icon: "https://cdn.simpleicons.org/javascript/F7DF1E",
+      },
+      { name: "PHP Native", icon: "https://cdn.simpleicons.org/php/777BB4" },
+      { name: "MySQL", icon: "https://cdn.simpleicons.org/mysql/4479A1" },
+      {
+        name: "Telegram Bot API",
+        icon: "https://cdn.simpleicons.org/telegram/26A5E4",
+      },
+    ],
+
+    gallery: [],
+
+    links: {
+      github: "https://github.com/yeftakun/miawshare",
+      demo: "",
+    },
+  },
+
+  picsorting: {
+    id: "picsorting",
+    title: "PicSorter",
+    subtitle:
+      "A desktop app for sorting photos and videos into multiple destination folders using keyboard shortcuts.",
+    category: "DESKTOP SOFTWARE",
+    tags: ["File Management", "WPF / .NET"],
+
+    overview: [
+      "PicSorter helps users review photos and videos one by one, then quickly assign destination folders using keyboard shortcuts.",
+      "The app provides Copy or Move modes, session progress persistence, image previews, EXIF metadata, and a per-folder sorting summary.",
+    ],
+
+    problem: [
+      "This project is aimed at speeding up the sorting of photo and video collections into different folders. The repository does not describe previous manual processes or user needs in more detail.",
+    ],
+
+    solution: [
+      "Users select a source folder, add up to ten destination folders, choose Copy or Move mode, and start a sorting session. Number keys 1–0 assign destination folders, S skips a file, and Backspace undoes the last action.",
+      "Sorting choices are saved as sorting_state.json so sessions can be resumed. New files are copied or moved to their destinations when the user clicks Save / Apply.",
+      "Scanning supports subfolders and sorting by name, date modified, date created, or file size. Duplicate detection filters candidates by size and then compares xxHash64 hashes.",
+      "Image previews display available EXIF information, such as capture time, camera model, and resolution. Videos are recognized during scanning, though video previews are not yet available.",
+    ],
+
+    features: [
+      {
+        title: "Shortcut-Based Sorting",
+        description:
+          "Use keys 1–0 to select destination folders, S to skip a file, and Backspace to undo the last action.",
+      },
+      {
+        title: "Copy or Move Mode",
+        description:
+          "Choose whether source files are copied or moved after the sorting plan is applied via Save / Apply.",
+      },
+      {
+        title: "Folder Scanning and Sorting",
+        description:
+          "Scan image and video files, optionally including subfolders, and sort by name, date modified, date created, or size.",
+      },
+      {
+        title: "Resume Sorting Session",
+        description:
+          "Save state to sorting_state.json in the source folder and resume unfinished sessions.",
+      },
+      {
+        title: "Previews and EXIF Metadata",
+        description:
+          "Display one active image along with available EXIF metadata: capture date, camera model, and resolution.",
+      },
+      {
+        title: "Duplicate Detection",
+        description:
+          "Flag identical file groups in a session based on file size and xxHash64; flagging aids review without automatically skipping files.",
+      },
+      {
+        title: "Session Statistics and Settings",
+        description:
+          "View the count of items assigned per folder and save favorite destination folders as well as the last-used mode for future sessions.",
+      },
+    ],
+
+    contributions: [
+      "The repository commit history records Yefta Asyel as a contributor to application changes and architectural migration.",
+      "Separated scanning logic, file operations, session state, metadata, and duplicate detection into PicSorter.Core, with a WPF application as the interface.",
+      "Added unit tests for core services such as file operations, scanning, EXIF, configuration, undo, and duplicate detection.",
+    ],
+
+    technologies: [
+      { name: "C#", icon: "https://cdn.simpleicons.org/csharp/512BD4" },
+      { name: ".NET 8", icon: "https://cdn.simpleicons.org/dotnet/512BD4" },
+      { name: "WPF", icon: "assets/icons/windows-forms.svg" },
+      { name: "WPF-UI", icon: "assets/icons/windows-forms.svg" },
+      { name: "CommunityToolkit.Mvvm", icon: "" },
+      { name: "MetadataExtractor", icon: "" },
+      { name: "System.IO.Hashing", icon: "" },
+      { name: "xUnit", icon: "https://cdn.simpleicons.org/xunit/512BD4" },
+    ],
+
+    gallery: [
+      {
+        src: "https://github.com/user-attachments/assets/f6c80df1-b33f-45ea-abb0-eef79317a77a",
+        caption: "PicSorter usage flow diagram from the repository README.",
+      },
+      {
+        src: "https://github.com/user-attachments/assets/0d08ca80-dff8-4b76-8c88-05ce33f81df9",
+        caption:
+          "App screenshot included in the repository README; the UI may come from a version prior to the WPF migration.",
+      },
+    ],
+
+    links: {
+      github: "https://github.com/yeftakun/PicSorting",
+      demo: "",
+    },
+  },
+
+  hallconfig: {
+    id: "hall-config",
+    title: "HallConfig",
+    subtitle:
+      "A Windows utility for smoothing gamepad trigger and stick signals before forwarding them to sim racing games.",
+    category: "DESKTOP SOFTWARE",
+    tags: ["Gamepad Signal Processing", "WPF / .NET"],
+
+    overview: [
+      "HallConfig reads XInput-compatible controller input, processes selected axes, and forwards the result to a virtual controller for use in games.",
+      "The project aims to reduce stutter or jitter in low-input ranges that can disrupt control, especially during trail braking in Assetto Corsa.",
+    ],
+
+    problem: [
+      "The project documentation notes that some Hall effect controllers can produce unstable input at low trigger pressure. These fluctuations can cause brake or throttle inputs to flicker when precise control is needed.",
+    ],
+
+    solution: [
+      "HallConfig applies optional smoothing and hysteresis with separate active and inactive thresholds to reduce noise and repeated state changes around input thresholds.",
+      "Each supported axis—Right Trigger, Left Trigger, Left Stick X, and Left Stick Y—has its own processing configuration. Buttons, D-pad, and Right Stick are passed through directly without processing.",
+      "Processed signals can be sent through ViGEm as a virtual Xbox 360 controller or through vJoy. The pipeline can be started and stopped from the app.",
+      "The UI displays raw values and processed outputs in real time. Users can also save and load configurations, while the app supports system tray access.",
+    ],
+
+    features: [
+      {
+        title: "Per-Axis Smoothing",
+        description:
+          "Adjust smoothing with an alpha parameter to suppress noise. Lower alpha values produce smoother results with slower response.",
+      },
+      {
+        title: "Hysteresis",
+        description:
+          "Use separate Threshold Up and Threshold Down values to prevent the signal from repeatedly toggling near a threshold.",
+      },
+      {
+        title: "Independent Configuration",
+        description:
+          "Configure smoothing and hysteresis separately for Right Trigger, Left Trigger, Left Stick X, and Left Stick Y.",
+      },
+      {
+        title: "Virtual Controller Output",
+        description:
+          "Send input to a virtual Xbox 360 controller via ViGEm or to a vJoy device.",
+      },
+      {
+        title: "Real-Time Monitoring",
+        description:
+          "Monitor raw input values, processed output, controller connection, and pipeline rate in the app while tuning.",
+      },
+      {
+        title: "Trigger Vibration Feedback",
+        description:
+          "Configure vibration feedback for Right Trigger and Left Trigger, including Proportional or Static modes, motor selection, and intensity limits.",
+      },
+      {
+        title: "Profiles and System Tray",
+        description:
+          "Save or load configurations, start the app with Windows, and control the pipeline from the system tray menu.",
+      },
+    ],
+
+    contributions: [
+      "Developed the HallConfig Windows app and the pipeline for reading, processing, and forwarding controller input.",
+      "Implemented smoothing and hysteresis processing, ViGEm/vJoy output, per-axis configuration, and real-time monitoring.",
+      "Built the WPF UI, system tray controls, configuration persistence, vibration feedback, update checker, and packaging scripts.",
+    ],
+
+    technologies: [
+      { name: "C#", icon: "https://cdn.simpleicons.org/csharp/512BD4" },
+      { name: ".NET 8", icon: "https://cdn.simpleicons.org/dotnet/512BD4" },
+      { name: "WPF", icon: "assets/icons/windows-forms.svg" },
+      { name: "ViGEm", icon: "assets/icons/game-controller.svg" },
+      { name: "vJoy", icon: "assets/icons/game-controller.svg" },
+      { name: "XInput", icon: "assets/icons/game-controller.svg" },
+      { name: "xUnit", icon: "https://cdn.simpleicons.org/xunit/512BD4" },
+    ],
+
+    gallery: [
+      {
+        src: "assets/proj-hall-config.png",
+        caption: "HallConfig App UI",
+      },
+    ],
+
+    links: {
+      github: "https://github.com/yeftakun/hall-config",
+      demo: "",
+    },
+  },
+
+  nutriscan: {
+    id: "nutriscan",
+    title: "NutriScan",
+    subtitle:
+      "An AR app for scanning cards and learning fruit nutrition information through interactive 3D models.",
+    category: "AR MOBILE APPLICATION",
+    tags: ["Augmented Reality", "Academic Project"],
+
+    overview: [
+      "NutriScan is an Augmented Reality app project created for an AR/VR course assignment. It is designed for users to scan cards and view 3D fruit objects interactively.",
+      "The landing page presents fruit nutrition facts and benefits as a more engaging learning experience. Android app version 1.2.1 is linked from the project site.",
+    ],
+
+    problem: [
+      "The project explores how AR can make learning about fruit nutrition more interactive. The repository does not describe user research or more specific learning challenges.",
+    ],
+
+    solution: [
+      "Users scan cards provided by the project to display 3D fruit models. The landing page mentions nutrition information and benefits for various fruits.",
+      "The project site lists Unity and Vuforia as the technologies used for the AR app. Details about card recognition, the app UI flow, and nutrition data sources could not be verified from this repository.",
+    ],
+
+    features: [
+      {
+        title: "AR Card Scanning",
+        description:
+          "Scan the provided cards to display fruit objects as 3D models.",
+      },
+      {
+        title: "Interactive Fruit Models",
+        description:
+          "Explore 3D fruit objects after scanning a card; specific interaction behaviors are not documented in the repository.",
+      },
+      {
+        title: "Fruit Nutrition Information",
+        description:
+          "Learn nutrition facts and benefits for various fruits. Per-fruit nutritional details were not found in the inspected sources.",
+      },
+      {
+        title: "Downloadable Scanner Cards",
+        description:
+          "The landing page provides card downloads used for scanning and exploring fruits.",
+      },
+    ],
+
+    contributions: [
+      "Built the NutriScan landing page outlining the concept, features, technologies, cards, and app download links.",
+      "Specific contributions to AR app development, 3D models, and nutrition content were not found in this web repository.",
+    ],
+
+    technologies: [
+      { name: "Unity", icon: "https://cdn.simpleicons.org/unity/FFFFFF" },
+      { name: "Vuforia", icon: "" },
+      { name: "HTML", icon: "https://cdn.simpleicons.org/html5/E34F26" },
+      { name: "CSS", icon: "https://cdn.simpleicons.org/css3/1572B6" },
+      {
+        name: "JavaScript",
+        icon: "https://cdn.simpleicons.org/javascript/F7DF1E",
+      },
+    ],
+
+    gallery: [
+      {
+        src: "assets/proj-nutriscan.png",
+        caption: "Home page of the NutriScan App.",
+      },
+      {
+        src: "assets/proj-nutriscan-2.png",
+        caption: "Scanned card displaying a 3D fruit model.",
+      },
+      {
+        src: "assets/proj-nutriscan-3.png",
+        caption:
+          "Information of scanned fruid showing nutrition facts and benefits.",
+      },
+    ],
+
+    links: {
+      github: "",
+      demo: "https://yeftakun.github.io/nutriscan-web/",
     },
   },
 };

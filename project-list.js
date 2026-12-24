@@ -25,4 +25,29 @@ const PROJECT_LIST = {
     category: "DESKTOP SOFTWARE / WEB APPLICATION",
     description: "A customizable Assetto Corsa telemetry dashboard for a second screen.",
   },
+  keyptzdesktop: {
+    title: "keyPTZ-desktop",
+    category: "DESKTOP SOFTWARE",
+    description: "Keyboard-to-controller mapping for PTZ camera control in vMix.",
+  },
+  miawshare: {
+    title: "MiawShare",
+    category: "WEB APPLICATION",
+    description: "A community platform for sharing and discovering images.",
+  },
+  picsorting: {
+    title: "PicSorter",
+    category: "DESKTOP SOFTWARE",
+    description: "Sort photos and videos into destination folders with keyboard shortcuts.",
+  },
+  hallconfig: {
+    title: "HallConfig",
+    category: "DESKTOP SOFTWARE",
+    description: "Smooth and route gamepad signals for sim racing games.",
+  },
+  nutriscan: {
+    title: "NutriScan",
+    category: "AR MOBILE APPLICATION",
+    description: "Scan cards to explore interactive 3D fruit models and nutrition learning.",
+  },
 };
