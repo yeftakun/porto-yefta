@@ -1,1063 +1,1070 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="description" content="Yefta Asyel's personal portfolio. Informatics graduate interested in software development, IT systems, and practical technology solutions.">
-    <meta name="author" content="Yefta Asyel">
-    <meta name="theme-color" content="#F8FAFC">
+    <meta
+      name="description"
+      content="Yefta Asyel's personal portfolio. Informatics graduate interested in software development, IT systems, and practical technology solutions."
+    />
+    <meta name="author" content="Yefta Asyel" />
+    <meta name="theme-color" content="#F8FAFC" />
 
     <title>Yefta Asyel | Portfolio</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
 
     <script src="script.js" defer></script>
     <script src="animations.js" defer></script>
-</head>
+  </head>
 
-<body>
-
-<div class="app-shell">
-
-    <!-- ==========================================
+  <body>
+    <div class="app-shell">
+      <!-- ==========================================
          GLOBAL HEADER
     =========================================== -->
 
-    <header class="site-header">
-
+      <header class="site-header">
         <nav class="navbar container" aria-label="Main navigation">
+          <a href="#home" class="brand" data-route-target="home">
+            YA<span>.</span>
+          </a>
 
-            <a href="#home" class="brand" data-route-target="home">
-                YA<span>.</span>
+          <button
+            class="mobile-menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navMenu"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="nav-menu" id="navMenu">
+            <a href="#home" class="nav-link active" data-route-target="home">
+              Home
             </a>
 
+            <a href="#about" class="nav-link" data-route-target="about">
+              About
+            </a>
+
+            <a href="#projects" class="nav-link" data-route-target="projects">
+              Projects
+            </a>
+          </div>
+
+          <div class="nav-actions">
             <button
-                class="mobile-menu-toggle"
-                id="menuToggle"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="navMenu"
+              class="theme-toggle"
+              type="button"
+              data-theme-toggle
+              aria-label="Switch to dark mode"
+              aria-pressed="false"
+              title="Toggle theme"
             >
-                <span></span>
-                <span></span>
-                <span></span>
+              <svg
+                class="theme-icon sun-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+                ></path>
+              </svg>
+
+              <svg
+                class="theme-icon moon-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+              </svg>
             </button>
-
-            <div class="nav-menu" id="navMenu">
-
-                <a href="#home" class="nav-link active" data-route-target="home">
-                    Home
-                </a>
-
-                <a href="#about" class="nav-link" data-route-target="about">
-                    About
-                </a>
-
-                <a href="#projects" class="nav-link" data-route-target="projects">
-                    Projects
-                </a>
-
-            </div>
-
-            <div class="nav-actions">
-
-                <button
-                    class="theme-toggle"
-                    type="button"
-                    data-theme-toggle
-                    aria-label="Switch to dark mode"
-                    aria-pressed="false"
-                    title="Toggle theme"
-                >
-                    <svg class="theme-icon sun-icon"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
-                    </svg>
-
-                    <svg class="theme-icon moon-icon"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
-                        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
-                    </svg>
-                </button>
-
-            </div>
-
+          </div>
         </nav>
+      </header>
 
-    </header>
-
-
-    <!-- ==========================================
+      <!-- ==========================================
          HORIZONTAL PAGE VIEWPORT
     =========================================== -->
 
-    <main class="page-viewport" id="pageViewport">
-
+      <main class="page-viewport" id="pageViewport">
         <div class="page-track" id="pageTrack">
-
-
-            <!-- ======================================
+          <!-- ======================================
                  PAGE 01: HOME
             ======================================= -->
 
-            <section
-                class="page-panel home-page"
-                id="page-home"
-                data-page="home"
-                aria-label="Home"
-                tabindex="-1"
-            >
+          <section
+            class="page-panel home-page"
+            id="page-home"
+            data-page="home"
+            aria-label="Home"
+            tabindex="-1"
+          >
+            <div class="page-content home-content">
+              <section class="home-section">
+                <div class="container home-layout">
+                  <div class="home-introduction reveal">
+                    <span class="eyebrow"> HI, I'M YEFTA. </span>
 
-                <div class="page-content home-content">
+                    <h1>
+                      Building practical<br class="home-headline-break" />
+                      solutions through technology.
+                    </h1>
 
-                    <section class="home-section">
+                    <p class="home-description">
+                      I'm interested in software development, IT systems, and
+                      using technology to solve practical problems.
+                    </p>
 
-                        <div class="container home-layout">
+                    <div class="home-actions">
+                      <button
+                        class="button button-primary"
+                        type="button"
+                        data-route-target="projects"
+                      >
+                        Explore Projects
+                        <span aria-hidden="true">↗</span>
+                      </button>
 
-                            <div class="home-introduction reveal">
+                      <button
+                        class="button button-secondary"
+                        type="button"
+                        data-route-target="about"
+                      >
+                        About Me
+                      </button>
+                    </div>
 
-                                <span class="eyebrow">
-                                    HI, I'M YEFTA.
-                                </span>
+                    <div class="home-meta">
+                      <span class="availability-indicator">
+                        <svg
+                          class="location-marker"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
+                          ></path>
+                          <circle cx="12" cy="10" r="2.5"></circle>
+                        </svg>
+                        Based in Manado, Indonesia
+                      </span>
+                    </div>
+                  </div>
 
-                                <h1>
-                                    Building practical<br class="home-headline-break">
-                                    solutions through technology.
-                                </h1>
+                  <div class="home-visual reveal">
+                    <div class="profile-frame">
+                      <div class="profile-decoration decoration-one"></div>
+                      <div class="profile-decoration decoration-two"></div>
 
-                                <p class="home-description">
-                                    I'm interested in software development, IT systems,
-                                    and using technology to solve practical problems.
-                                </p>
+                      <img
+                        src="assets/images/profile.jpg"
+                        alt="Portrait of Yefta Asyel"
+                        class="profile-image"
+                        data-profile-image
+                        fetchpriority="high"
+                      />
 
-                                <div class="home-actions">
-
-                                    <button
-                                        class="button button-primary"
-                                        type="button"
-                                        data-route-target="projects"
-                                    >
-                                        Explore Projects
-                                        <span aria-hidden="true">↗</span>
-                                    </button>
-
-                                    <button
-                                        class="button button-secondary"
-                                        type="button"
-                                        data-route-target="about"
-                                    >
-                                        About Me
-                                    </button>
-
-                                </div>
-
-                                <div class="home-meta">
-
-                                    <span class="availability-indicator">
-                                        <svg class="location-marker" viewBox="0 0 24 24" fill="none"
-                                             stroke="currentColor" stroke-width="1.8"
-                                             stroke-linecap="round" stroke-linejoin="round"
-                                             aria-hidden="true">
-                                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
-                                            <circle cx="12" cy="10" r="2.5"></circle>
-                                        </svg>
-                                        Based in Manado, Indonesia
-                                    </span>
-
-                                </div>
-
-                                <div class="home-socials">
-
-                                    <span class="social-label">FIND ME ON</span>
-
-                                    <a
-                                        href="https://github.com/yeftakun"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="social-link"
-                                    >
-                                        GitHub ↗
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="home-visual reveal">
-
-                                <div class="profile-frame">
-
-                                    <div class="profile-decoration decoration-one"></div>
-                                    <div class="profile-decoration decoration-two"></div>
-
-                                    <img
-                                        src="assets/images/profile.jpg"
-                                        alt="Portrait of Yefta Asyel"
-                                        class="profile-image"
-                                        data-profile-image
-                                        fetchpriority="high"
-                                    >
-
-                                    <div class="profile-placeholder">
-                                        <span class="profile-initials">YA</span>
-                                        <span class="profile-placeholder-caption">
-                                            PROFILE PHOTO
-                                        </span>
-                                    </div>
-
-                                    <div class="profile-label">
-                                        <span class="profile-label-dot"></span>
-                                        PERSONAL PORTFOLIO
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="home-bottom container">
-                            <span class="home-bottom-label">EXPLORE THE PORTFOLIO</span>
-                            <span class="scroll-line"></span>
-                        </div>
-
-                    </section>
-
+                      <div class="profile-placeholder">
+                        <span class="profile-initials">YA</span>
+                        <span class="profile-placeholder-caption">
+                          PROFILE PHOTO
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-            </section>
+                <div class="home-bottom container">
+                  <span class="scroll-line"></span>
+                </div>
+              </section>
+            </div>
+          </section>
 
-
-
-            <!-- ======================================
+          <!-- ======================================
                  PAGE 02: ABOUT
             ======================================= -->
 
-            <section
-                class="page-panel about-page"
-                id="page-about"
-                data-page="about"
-                aria-label="About"
-                aria-hidden="true"
-                tabindex="-1"
-            >
+          <section
+            class="page-panel about-page"
+            id="page-about"
+            data-page="about"
+            aria-label="About"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <div class="about-viewport" id="aboutViewport">
+              <div class="about-track" id="aboutTrack">
+                <!-- ABOUT INTRODUCTION -->
 
-                <div class="about-viewport" id="aboutViewport">
+                <section
+                  class="about-subpage about-intro-view"
+                  id="aboutIntroduction"
+                  aria-label="About introduction"
+                  aria-hidden="false"
+                  tabindex="-1"
+                >
+                  <div class="about-hero">
+                    <div class="container about-hero-layout">
+                      <div class="about-hero-portrait reveal">
+                        <div class="about-hero-image-frame">
+                          <img
+                            src="assets/images/profile.jpg"
+                            alt="Yefta Asyel"
+                            class="about-hero-image"
+                            data-profile-image
+                            loading="lazy"
+                          />
 
-                    <div class="about-track" id="aboutTrack">
+                          <div class="about-hero-placeholder">
+                            <span>YA</span>
+                            <small>PROFILE PHOTO</small>
+                          </div>
 
+                          <div class="about-portrait-caption">
+                            <svg
+                              class="location-marker"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
+                              ></path>
+                              <circle cx="12" cy="10" r="2.5"></circle>
+                            </svg>
+                            MANADO, INDONESIA
+                          </div>
+                        </div>
+                      </div>
 
-                        <!-- ABOUT INTRODUCTION -->
+                      <div class="about-hero-content reveal">
+                        <span class="eyebrow"> MY INTRODUCTION </span>
 
-                        <section
-                            class="about-subpage about-intro-view"
-                            id="aboutIntroduction"
-                            aria-label="About introduction"
-                            aria-hidden="false"
-                            tabindex="-1"
+                        <h2>
+                          Hello, I'm Yefta Asyel<span class="heading-period"
+                            >.</span
+                          >
+                        </h2>
+
+                        <div class="about-hero-bio">
+                          <p>
+                            I'm an Informatics graduate from Universitas Sam
+                            Ratulangi, based in Manado, Indonesia. I'm
+                            interested in software development, IT systems, and
+                            building technology that addresses real-world needs.
+                          </p>
+
+                          <p>
+                            I enjoy understanding how systems work, developing
+                            useful applications, and exploring how different
+                            technologies come together.
+                          </p>
+                        </div>
+
+                        <div class="about-hero-actions">
+                          <button
+                            class="button button-primary"
+                            type="button"
+                            data-about-view="details"
+                          >
+                            More of Me
+                            <span aria-hidden="true">↓</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <footer
+                    class="page-footer"
+                    data-footer-route="about"
+                    aria-hidden="true"
+                    inert
+                  >
+                    <div class="container footer-content">
+                      <a href="#home" class="brand" data-route-target="home">
+                        YA<span>.</span>
+                      </a>
+                      <p>
+                        © <span data-current-year></span> Yefta Asyel. All
+                        rights reserved.
+                      </p>
+                      <span class="footer-location">About / Introduction</span>
+                    </div>
+                  </footer>
+                </section>
+
+                <!-- ABOUT DETAILS -->
+
+                <section
+                  class="about-subpage about-details-view"
+                  id="aboutDetails"
+                  aria-label="More about Yefta"
+                  aria-hidden="true"
+                  tabindex="-1"
+                  inert
+                >
+                  <div class="details-scroll" id="detailsScroll">
+                    <div class="container details-container">
+                      <div class="details-page-heading reveal">
+                        <div>
+                          <span class="eyebrow">ABOUT / DETAILS</span>
+
+                          <h2>
+                            More of Me<span class="heading-period">.</span>
+                          </h2>
+
+                          <p>
+                            A closer look at my academic background, experience,
+                            skills, and technologies.
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          class="back-intro-button"
+                          data-about-view="intro"
                         >
+                          <span aria-hidden="true">↑</span>
+                          Back to Introduction
+                        </button>
+                      </div>
 
-                            <div class="about-hero">
+                      <!-- DETAILS ANCHOR NAVIGATION -->
 
-                                <div class="container about-hero-layout">
+                      <nav
+                        class="details-anchor-nav"
+                        aria-label="About details navigation"
+                      >
+                        <span class="anchor-nav-label">ON THIS PAGE</span>
 
-                                    <div class="about-hero-portrait reveal">
+                        <div class="anchor-nav-links">
+                          <button
+                            type="button"
+                            class="about-anchor-link active"
+                            data-scroll-target="education"
+                          >
+                            Education
+                          </button>
 
-                                        <div class="about-hero-image-frame">
+                          <button
+                            type="button"
+                            class="about-anchor-link"
+                            data-scroll-target="experience"
+                          >
+                            Experience
+                          </button>
 
-                                            <img
-                                                src="assets/images/profile.jpg"
-                                                alt="Yefta Asyel"
-                                                class="about-hero-image"
-                                                data-profile-image
-                                                loading="lazy"
-                                            >
+                          <button
+                            type="button"
+                            class="about-anchor-link"
+                            data-scroll-target="skills"
+                          >
+                            Skills
+                          </button>
 
-                                            <div class="about-hero-placeholder">
-                                                <span>YA</span>
-                                                <small>PROFILE PHOTO</small>
-                                            </div>
+                          <button
+                            type="button"
+                            class="about-anchor-link"
+                            data-scroll-target="technologies"
+                          >
+                            Technologies
+                          </button>
 
-                                            <div class="about-portrait-caption">
-                                                <svg class="location-marker" viewBox="0 0 24 24" fill="none"
-                                                     stroke="currentColor" stroke-width="1.8"
-                                                     stroke-linecap="round" stroke-linejoin="round"
-                                                     aria-hidden="true">
-                                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
-                                                    <circle cx="12" cy="10" r="2.5"></circle>
-                                                </svg>
-                                                MANADO, INDONESIA
-                                            </div>
+                          <button
+                            type="button"
+                            class="about-anchor-link"
+                            data-scroll-target="contact"
+                          >
+                            Contact
+                          </button>
+                        </div>
+                      </nav>
 
-                                        </div>
+                      <!-- EDUCATION -->
 
-                                    </div>
+                      <section class="detail-section reveal" id="education">
+                        <div class="detail-section-heading">
+                          <span class="detail-section-number">01</span>
 
+                          <div>
+                            <span class="eyebrow">ACADEMIC BACKGROUND</span>
+                            <h3>Education</h3>
+                            <p>
+                              My academic foundation in computing, information
+                              systems, and technology.
+                            </p>
+                          </div>
+                        </div>
 
-                                    <div class="about-hero-content reveal">
+                        <article class="education-entry">
+                          <div class="education-entry-symbol">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m2 10 10-5 10 5-10 5-10-5Z"></path>
+                              <path d="M6 12v5c3.5 2.7 8.5 2.7 12 0v-5"></path>
+                              <path d="M22 10v6"></path>
+                            </svg>
+                          </div>
 
-                                        <span class="eyebrow">
-                                            A LITTLE INTRODUCTION
-                                        </span>
+                          <div class="education-entry-content">
+                            <span class="entry-overline">UNIVERSITY</span>
 
-                                        <h2>
-                                            Hello, I'm Yefta Asyel<span class="heading-period">.</span>
-                                        </h2>
+                            <h4>Universitas Sam Ratulangi</h4>
 
-                                        <div class="about-hero-bio">
+                            <p class="entry-subtitle">
+                              Informatics Engineering
+                            </p>
 
-                                            <p>
-                                                I'm an Informatics graduate from Universitas Sam Ratulangi,
-                                                based in Manado, Indonesia. I'm interested in software
-                                                development, IT systems, and building technology that
-                                                addresses real-world needs.
-                                            </p>
+                            <p class="entry-description">
+                              Academic studies focused on computing, software
+                              development, and information technology.
+                            </p>
 
-                                            <p>
-                                                I enjoy understanding how systems work, developing useful
-                                                applications, and exploring how different technologies
-                                                come together.
-                                            </p>
+                            <span class="entry-location">
+                              Manado, Indonesia
+                            </span>
+                          </div>
 
-                                        </div>
+                          <span class="entry-category">HIGHER EDUCATION</span>
+                        </article>
+                      </section>
 
+                      <!-- EXPERIENCE -->
 
-                                        <div class="about-hero-details">
+                      <section class="detail-section reveal" id="experience">
+                        <div class="detail-section-heading">
+                          <span class="detail-section-number">02</span>
 
-                                            <div>
-                                                <span class="quick-info-label">EDUCATION</span>
-                                                <strong>Informatics Engineering</strong>
-                                            </div>
+                          <div>
+                            <span class="eyebrow">PROFESSIONAL JOURNEY</span>
+                            <h3>Experience</h3>
+                            <p>
+                              Professional internship and independent software
+                              development experience.
+                            </p>
+                          </div>
+                        </div>
 
-                                            <div>
-                                                <span class="quick-info-label">LOCATION</span>
-                                                <strong>Manado, Indonesia</strong>
-                                            </div>
+                        <div class="experience-list">
+                          <article class="experience-entry">
+                            <div class="experience-entry-marker"></div>
 
-                                        </div>
-
-
-                                        <div class="about-hero-actions">
-
-                                            <button
-                                                class="button button-primary"
-                                                type="button"
-                                                data-about-view="details"
-                                            >
-                                                More of Me
-                                                <span aria-hidden="true">↓</span>
-                                            </button>
-
-
-                                        </div>
-
-                                    </div>
-
+                            <div class="experience-entry-content">
+                              <div class="experience-entry-heading">
+                                <div>
+                                  <span class="entry-overline">INTERNSHIP</span>
+                                  <h4>PT PLN (Persero) UID Suluttenggo</h4>
+                                  <p class="entry-subtitle">Intern Student</p>
                                 </div>
 
+                                <span class="entry-category">INTERNSHIP</span>
+                              </div>
                             </div>
+                          </article>
 
+                          <article class="experience-entry">
+                            <div class="experience-entry-marker"></div>
 
-                            <footer class="page-footer" data-footer-route="about" aria-hidden="true" inert>
-                                <div class="container footer-content">
-                                    <a href="#home" class="brand" data-route-target="home">
-                                        YA<span>.</span>
-                                    </a>
-                                    <p>
-                                        © <span data-current-year></span> Yefta Asyel.
-                                        All rights reserved.
-                                    </p>
-                                    <span class="footer-location">About / Introduction</span>
+                            <div class="experience-entry-content">
+                              <div class="experience-entry-heading">
+                                <div>
+                                  <span class="entry-overline"
+                                    >INDEPENDENT WORK</span
+                                  >
+                                  <h4>Independent Software Development</h4>
                                 </div>
-                            </footer>
-                        </section>
 
+                                <span class="entry-category"
+                                  >PROJECT-BASED</span
+                                >
+                              </div>
 
+                              <p>
+                                Designing, developing, and refining software
+                                solutions while exploring practical applications
+                                of information technology.
+                              </p>
 
-                        <!-- ABOUT DETAILS -->
+                              <div class="experience-project-links">
+                                <button
+                                  type="button"
+                                  data-route-target="projects"
+                                >
+                                  PrintOrder ↗
+                                </button>
 
-                        <section
-                            class="about-subpage about-details-view"
-                            id="aboutDetails"
-                            aria-label="More about Yefta"
-                            aria-hidden="true"
-                            tabindex="-1"
-                            inert
+                                <button
+                                  type="button"
+                                  data-route-target="projects"
+                                >
+                                  Book Room ↗
+                                </button>
+
+                                <button
+                                  type="button"
+                                  data-route-target="projects"
+                                >
+                                  Hall Config ↗
+                                </button>
+                              </div>
+                            </div>
+                          </article>
+                        </div>
+                      </section>
+
+                      <!-- SKILLS -->
+
+                      <section class="detail-section reveal" id="skills">
+                        <div class="detail-section-heading">
+                          <span class="detail-section-number">03</span>
+
+                          <div>
+                            <span class="eyebrow">CORE COMPETENCIES</span>
+                            <h3>Skills</h3>
+                            <p>
+                              Practical abilities and competencies developed
+                              through learning and projects.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div class="skills-list">
+                          <article class="detail-skill-item">
+                            <span class="skill-index">01</span>
+                            <div>
+                              <h4>Problem Solving</h4>
+                              <p>
+                                Breaking down technical problems, evaluating
+                                possible approaches, and choosing practical
+                                solutions.
+                              </p>
+                            </div>
+                          </article>
+
+                          <article class="detail-skill-item">
+                            <span class="skill-index">02</span>
+                            <div>
+                              <h4>Software Development</h4>
+                              <p>
+                                Designing and building web and desktop
+                                applications, from user-facing workflows to
+                                supporting services.
+                              </p>
+                            </div>
+                          </article>
+
+                          <article class="detail-skill-item">
+                            <span class="skill-index">03</span>
+                            <div>
+                              <h4>IT & Systems</h4>
+                              <p>
+                                Working with computer systems, operating
+                                environments, software configuration, and
+                                technical infrastructure.
+                              </p>
+                            </div>
+                          </article>
+
+                          <article class="detail-skill-item">
+                            <span class="skill-index">04</span>
+                            <div>
+                              <h4>Technical Troubleshooting</h4>
+                              <p>
+                                Investigating system and application issues,
+                                tracing possible causes, and applying practical
+                                fixes.
+                              </p>
+                            </div>
+                          </article>
+                        </div>
+                      </section>
+
+                      <!-- TECHNOLOGIES -->
+
+                      <section class="detail-section reveal" id="technologies">
+                        <div class="detail-section-heading">
+                          <span class="detail-section-number">04</span>
+
+                          <div>
+                            <span class="eyebrow">TOOLS OF THE TRADE</span>
+                            <h3>Technologies</h3>
+                            <p>
+                              Technologies and tools used in development and
+                              technical projects.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div
+                          class="technology-grid"
+                          role="group"
+                          aria-label="Technologies and tools"
                         >
-
-                            <div class="details-scroll" id="detailsScroll">
-
-                                <div class="container details-container">
-
-
-                                    <div class="details-page-heading reveal">
-
-                                        <div>
-
-                                            <span class="eyebrow">ABOUT / DETAILS</span>
-
-                                            <h2>
-                                                More of Me<span class="heading-period">.</span>
-                                            </h2>
-
-                                            <p>
-                                                A closer look at my academic background,
-                                                experience, skills, and technologies.
-                                            </p>
-
-                                        </div>
-
-                                        <button
-                                            type="button"
-                                            class="back-intro-button"
-                                            data-about-view="intro"
-                                        >
-                                            <span aria-hidden="true">↑</span>
-                                            Back to Introduction
-                                        </button>
-
-                                    </div>
-
-
-                                    <!-- DETAILS ANCHOR NAVIGATION -->
-
-                                    <nav class="details-anchor-nav" aria-label="About details navigation">
-
-                                        <span class="anchor-nav-label">ON THIS PAGE</span>
-
-                                        <div class="anchor-nav-links">
-
-                                            <button type="button" class="about-anchor-link active" data-scroll-target="education">
-                                                Education
-                                            </button>
-
-                                            <button type="button" class="about-anchor-link" data-scroll-target="experience">
-                                                Experience
-                                            </button>
-
-                                            <button type="button" class="about-anchor-link" data-scroll-target="skills">
-                                                Skills
-                                            </button>
-
-                                            <button type="button" class="about-anchor-link" data-scroll-target="technologies">
-                                                Technologies
-                                            </button>
-
-                                            <button type="button" class="about-anchor-link" data-scroll-target="contact">
-                                                Contact
-                                            </button>
-
-                                        </div>
-
-                                    </nav>
-
-
-                                    <!-- EDUCATION -->
-
-                                    <section class="detail-section reveal" id="education">
-
-                                        <div class="detail-section-heading">
-
-                                            <span class="detail-section-number">01</span>
-
-                                            <div>
-                                                <span class="eyebrow">ACADEMIC BACKGROUND</span>
-                                                <h3>Education</h3>
-                                                <p>
-                                                    My academic foundation in computing,
-                                                    information systems, and technology.
-                                                </p>
-                                            </div>
-
-                                        </div>
-
-
-                                        <article class="education-entry">
-
-                                            <div class="education-entry-symbol">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <path d="m2 10 10-5 10 5-10 5-10-5Z"></path>
-                                                    <path d="M6 12v5c3.5 2.7 8.5 2.7 12 0v-5"></path>
-                                                    <path d="M22 10v6"></path>
-                                                </svg>
-                                            </div>
-
-                                            <div class="education-entry-content">
-
-                                                <span class="entry-overline">UNIVERSITY</span>
-
-                                                <h4>Universitas Sam Ratulangi</h4>
-
-                                                <p class="entry-subtitle">
-                                                    Informatics Engineering
-                                                </p>
-
-                                                <p class="entry-description">
-                                                    Academic studies focused on computing,
-                                                    software development, and information technology.
-                                                </p>
-
-                                                <span class="entry-location">
-                                                    Manado, Indonesia
-                                                </span>
-
-                                            </div>
-
-                                            <span class="entry-category">HIGHER EDUCATION</span>
-
-                                        </article>
-
-                                    </section>
-
-
-                                    <!-- EXPERIENCE -->
-
-                                    <section class="detail-section reveal" id="experience">
-
-                                        <div class="detail-section-heading">
-
-                                            <span class="detail-section-number">02</span>
-
-                                            <div>
-                                                <span class="eyebrow">PROFESSIONAL JOURNEY</span>
-                                                <h3>Experience</h3>
-                                                <p>
-                                                    Professional internship and independent software development experience.
-                                                </p>
-                                            </div>
-
-                                        </div>
-
-
-                                        <div class="experience-list">
-
-                                            <article class="experience-entry">
-
-                                                <div class="experience-entry-marker"></div>
-
-                                                <div class="experience-entry-content">
-
-                                                    <div class="experience-entry-heading">
-
-                                                        <div>
-                                                            <span class="entry-overline">INTERNSHIP</span>
-                                                            <h4>PT PLN (Persero) UID Suluttenggo</h4>
-                                                            <p class="entry-subtitle">Intern Student</p>
-                                                        </div>
-
-                                                        <span class="entry-category">INTERNSHIP</span>
-
-                                                    </div>
-
-                                                </div>
-
-                                            </article>
-
-
-                                            <article class="experience-entry">
-
-                                                <div class="experience-entry-marker"></div>
-
-                                                <div class="experience-entry-content">
-
-                                                    <div class="experience-entry-heading">
-
-                                                        <div>
-                                                            <span class="entry-overline">INDEPENDENT WORK</span>
-                                                            <h4>Independent Software Development</h4>
-                                                        </div>
-
-                                                        <span class="entry-category">PROJECT-BASED</span>
-
-                                                    </div>
-
-                                                    <p>
-                                                        Designing, developing, and refining software solutions
-                                                        while exploring practical applications of information technology.
-                                                    </p>
-
-                                                    <div class="experience-project-links">
-
-                                                        <button type="button" data-route-target="projects">
-                                                            PrintOrder ↗
-                                                        </button>
-
-                                                        <button type="button" data-route-target="projects">
-                                                            Book Room ↗
-                                                        </button>
-
-                                                        <button type="button" data-route-target="projects">
-                                                            Hall Config ↗
-                                                        </button>
-
-                                                    </div>
-
-                                                </div>
-
-                                            </article>
-
-                                        </div>
-
-                                    </section>
-
-
-                                    <!-- SKILLS -->
-
-                                    <section class="detail-section reveal" id="skills">
-
-                                        <div class="detail-section-heading">
-
-                                            <span class="detail-section-number">03</span>
-
-                                            <div>
-                                                <span class="eyebrow">CORE COMPETENCIES</span>
-                                                <h3>Skills</h3>
-                                                <p>
-                                                    Practical abilities and competencies
-                                                    developed through learning and projects.
-                                                </p>
-                                            </div>
-
-                                        </div>
-
-
-                                        <div class="skills-list">
-
-                                            <article class="detail-skill-item">
-                                                <span class="skill-index">01</span>
-                                                <div>
-                                                    <h4>Problem Solving</h4>
-                                                    <p>
-                                                        Breaking down technical problems, evaluating possible
-                                                        approaches, and choosing practical solutions.
-                                                    </p>
-                                                </div>
-                                            </article>
-
-                                            <article class="detail-skill-item">
-                                                <span class="skill-index">02</span>
-                                                <div>
-                                                    <h4>Software Development</h4>
-                                                    <p>
-                                                        Designing and building web and desktop applications,
-                                                        from user-facing workflows to supporting services.
-                                                    </p>
-                                                </div>
-                                            </article>
-
-                                            <article class="detail-skill-item">
-                                                <span class="skill-index">03</span>
-                                                <div>
-                                                    <h4>IT & Systems</h4>
-                                                    <p>
-                                                        Working with computer systems, operating environments,
-                                                        software configuration, and technical infrastructure.
-                                                    </p>
-                                                </div>
-                                            </article>
-
-                                            <article class="detail-skill-item">
-                                                <span class="skill-index">04</span>
-                                                <div>
-                                                    <h4>Technical Troubleshooting</h4>
-                                                    <p>
-                                                        Investigating system and application issues, tracing
-                                                        possible causes, and applying practical fixes.
-                                                    </p>
-                                                </div>
-                                            </article>
-
-                                        </div>
-
-                                    </section>
-
-
-                                    <!-- TECHNOLOGIES -->
-
-                                    <section class="detail-section reveal" id="technologies">
-
-                                        <div class="detail-section-heading">
-
-                                            <span class="detail-section-number">04</span>
-
-                                            <div>
-                                                <span class="eyebrow">TOOLS OF THE TRADE</span>
-                                                <h3>Technologies</h3>
-                                                <p>
-                                                    Technologies and tools used in development
-                                                    and technical projects.
-                                                </p>
-                                            </div>
-
-                                        </div>
-
-
-                                        <div class="technology-grid" role="group" aria-label="Technologies and tools">
-
-                                            <button class="technology-item" type="button" aria-label="HTML5" title="HTML5">
-                                                <img src="https://cdn.simpleicons.org/html5/E34F26" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">HTML5</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label="CSS" title="CSS">
-                                                <img src="https://cdn.simpleicons.org/css/663399" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">CSS</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label="JavaScript" title="JavaScript">
-                                                <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">JavaScript</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label="Node.js" title="Node.js">
-                                                <img src="https://cdn.simpleicons.org/nodedotjs/339933" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">Node.js</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label="WebSocket" title="WebSocket">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                                     aria-hidden="true">
-                                                    <path d="M4 7h16M7 4 4 7l3 3M17 14l3 3-3 3M20 17H4"></path>
-                                                </svg>
-                                                <span class="technology-tooltip" role="tooltip">WebSocket</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label=".NET" title=".NET">
-                                                <img src="https://cdn.simpleicons.org/dotnet/512BD4" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">.NET</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label="PostgreSQL" title="PostgreSQL">
-                                                <img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">PostgreSQL</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label="Git" title="Git">
-                                                <img src="https://cdn.simpleicons.org/git/F05032" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">Git</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label="GitHub" title="GitHub">
-                                                <img src="https://cdn.simpleicons.org/github/181717" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">GitHub</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label="Linux" title="Linux">
-                                                <img src="https://cdn.simpleicons.org/linux/FCC624" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">Linux</span>
-                                            </button>
-
-                                            <button class="technology-item" type="button" aria-label="Windows" title="Windows">
-                                                <img src="https://cdn.simpleicons.org/windows/0078D4" alt="" loading="lazy">
-                                                <span class="technology-tooltip" role="tooltip">Windows</span>
-                                            </button>
-
-                                        </div>
-
-                                        <p class="technology-note">
-                                            Selected tools used across development and technical projects.
-                                        </p>
-
-                                    </section>
-
-
-                                    <!-- CONTACT -->
-
-                                    <section class="detail-section detail-contact-section reveal" id="contact">
-
-                                        <div class="detail-section-heading">
-
-                                            <span class="detail-section-number">05</span>
-
-                                            <div>
-                                                <span class="eyebrow">GET IN TOUCH</span>
-                                                <h3>Contact</h3>
-                                                <p>
-                                                    Get in touch or find me across the web.
-                                                </p>
-                                            </div>
-
-                                        </div>
-
-
-                                        <div class="contact-links-grid" id="contactLinks" aria-label="Contact links">
-                                            <!-- Available contact links are rendered by script.js. -->
-                                        </div>
-
-                                    </section>
-
-
-                                    <div class="details-bottom-navigation">
-
-                                        <button
-                                            type="button"
-                                            class="back-intro-button"
-                                            data-about-view="intro"
-                                        >
-                                            <span aria-hidden="true">↑</span>
-                                            Back to Introduction
-                                        </button>
-
-
-                                    </div>
-
-                                </div>
-
-
-                                <footer class="page-footer" data-footer-route="about-details" aria-hidden="true" inert>
-                                    <div class="container footer-content">
-                                        <a href="#home" class="brand" data-route-target="home">
-                                            YA<span>.</span>
-                                        </a>
-                                        <p>
-                                            © <span data-current-year></span> Yefta Asyel.
-                                            All rights reserved.
-                                        </p>
-                                        <span class="footer-location">About / Details</span>
-                                    </div>
-                                </footer>
-
-                            </div>
-
-                        </section>
-
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="HTML5"
+                            title="HTML5"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/html5/E34F26"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >HTML5</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="CSS"
+                            title="CSS"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/css/663399"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >CSS</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="JavaScript"
+                            title="JavaScript"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/javascript/F7DF1E"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >JavaScript</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="Node.js"
+                            title="Node.js"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/nodedotjs/339933"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >Node.js</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="WebSocket"
+                            title="WebSocket"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M4 7h16M7 4 4 7l3 3M17 14l3 3-3 3M20 17H4"
+                              ></path>
+                            </svg>
+                            <span class="technology-tooltip" role="tooltip"
+                              >WebSocket</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label=".NET"
+                            title=".NET"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/dotnet/512BD4"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >.NET</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="PostgreSQL"
+                            title="PostgreSQL"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/postgresql/4169E1"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >PostgreSQL</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="Git"
+                            title="Git"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/git/F05032"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >Git</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="GitHub"
+                            title="GitHub"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/github/181717"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >GitHub</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="Linux"
+                            title="Linux"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/linux/FCC624"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >Linux</span
+                            >
+                          </button>
+
+                          <button
+                            class="technology-item"
+                            type="button"
+                            aria-label="Windows"
+                            title="Windows"
+                          >
+                            <img
+                              src="https://cdn.simpleicons.org/windows/0078D4"
+                              alt=""
+                              loading="lazy"
+                            />
+                            <span class="technology-tooltip" role="tooltip"
+                              >Windows</span
+                            >
+                          </button>
+                        </div>
+
+                        <p class="technology-note">
+                          Selected tools used across development and technical
+                          projects.
+                        </p>
+                      </section>
+
+                      <!-- CONTACT -->
+
+                      <section
+                        class="detail-section detail-contact-section reveal"
+                        id="contact"
+                      >
+                        <div class="detail-section-heading">
+                          <span class="detail-section-number">05</span>
+
+                          <div>
+                            <span class="eyebrow">GET IN TOUCH</span>
+                            <h3>Contact</h3>
+                            <p>Get in touch or find me across the web.</p>
+                          </div>
+                        </div>
+
+                        <div
+                          class="contact-links-grid"
+                          id="contactLinks"
+                          aria-label="Contact links"
+                        >
+                          <!-- Available contact links are rendered by script.js. -->
+                        </div>
+                      </section>
+
+                      <div class="details-bottom-navigation">
+                        <button
+                          type="button"
+                          class="back-intro-button"
+                          data-about-view="intro"
+                        >
+                          <span aria-hidden="true">↑</span>
+                          Back to Introduction
+                        </button>
+                      </div>
                     </div>
 
-                </div>
+                    <footer
+                      class="page-footer"
+                      data-footer-route="about-details"
+                      aria-hidden="true"
+                      inert
+                    >
+                      <div class="container footer-content">
+                        <a href="#home" class="brand" data-route-target="home">
+                          YA<span>.</span>
+                        </a>
+                        <p>
+                          © <span data-current-year></span> Yefta Asyel. All
+                          rights reserved.
+                        </p>
+                        <span class="footer-location">About / Details</span>
+                      </div>
+                    </footer>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
 
-            </section>
-
-
-
-            <!-- ======================================
+          <!-- ======================================
                  PAGE 03: PROJECTS
             ======================================= -->
 
-            <section
-                class="page-panel projects-page"
-                id="page-projects"
-                data-page="projects"
-                aria-label="Projects"
-                aria-hidden="true"
-                tabindex="-1"
-            >
+          <section
+            class="page-panel projects-page"
+            id="page-projects"
+            data-page="projects"
+            aria-label="Projects"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <div class="page-content projects-content">
+              <section class="projects-section">
+                <div class="container">
+                  <div class="projects-header reveal">
+                    <div>
+                      <span class="eyebrow">SELECTED WORK</span>
+                      <h2>Featured Projects</h2>
+                    </div>
 
-                <div class="page-content projects-content">
+                    <p>
+                      A selection of projects, experiments, and practical
+                      solutions developed through technology.
+                    </p>
+                  </div>
 
-                    <section class="projects-section">
+                  <div class="projects-grid">
+                    <!-- PRINTORDER -->
 
-                        <div class="container">
+                    <button
+                      type="button"
+                      class="project-card reveal"
+                      data-project-id="printorder"
+                      aria-haspopup="dialog"
+                      aria-controls="projectModal"
+                      aria-label="View PrintOrder project details"
+                    >
+                      <div class="project-visual project-visual-one">
+                        <span class="project-visual-index">01</span>
 
-                            <div class="projects-header reveal">
-
-                                <div>
-                                    <span class="eyebrow">SELECTED WORK</span>
-                                    <h2>Featured Projects</h2>
-                                </div>
-
-                                <p>
-                                    A selection of projects, experiments,
-                                    and practical solutions developed
-                                    through technology.
-                                </p>
-
-                            </div>
-
-
-                            <div class="projects-grid">
-
-
-                                <!-- PRINTORDER -->
-
-                                <button
-                                    type="button"
-                                    class="project-card reveal"
-                                    data-project-id="printorder"
-                                    aria-haspopup="dialog"
-                                    aria-controls="projectModal"
-                                    aria-label="View PrintOrder project details"
-                                >
-
-                                    <div class="project-visual project-visual-one">
-
-                                        <span class="project-visual-index">01</span>
-
-                                        <div class="project-visual-content">
-                                            <span class="project-visual-label">WEB PLATFORM</span>
-                                            <span class="project-visual-title">PrintOrder<span>.</span></span>
-                                        </div>
-
-                                        <span class="project-open-icon">↗</span>
-
-                                    </div>
-
-                                    <div class="project-info">
-
-                                        <div class="project-meta">
-                                            <span>FEATURED PROJECT</span>
-                                        </div>
-
-                                        <h3>PrintOrder</h3>
-
-                                        <p>
-                                            Privacy-oriented self-service
-                                            printing platform.
-                                        </p>
-
-                                        <span class="project-card-action">
-                                            View case study <span>↗</span>
-                                        </span>
-
-                                    </div>
-
-                                </button>
-
-
-                                <!-- BOOK ROOM -->
-
-                                <button
-                                    type="button"
-                                    class="project-card reveal"
-                                    data-project-id="bookroom"
-                                    aria-haspopup="dialog"
-                                    aria-controls="projectModal"
-                                    aria-label="View Book Room project details"
-                                >
-
-                                    <div class="project-visual project-visual-two">
-
-                                        <span class="project-visual-index">02</span>
-
-                                        <div class="project-visual-content">
-                                            <span class="project-visual-label">APPLICATION</span>
-                                            <span class="project-visual-title">Book Room<span>.</span></span>
-                                        </div>
-
-                                        <span class="project-open-icon">↗</span>
-
-                                    </div>
-
-                                    <div class="project-info">
-
-                                        <div class="project-meta">
-                                            <span>SELECTED PROJECT</span>
-                                        </div>
-
-                                        <h3>Book Room</h3>
-
-                                        <p>
-                                            Room booking and management application.
-                                        </p>
-
-                                        <span class="project-card-action">
-                                            View case study <span>↗</span>
-                                        </span>
-
-                                    </div>
-
-                                </button>
-
-
-                                <!-- HALL CONFIG -->
-
-                                <button
-                                    type="button"
-                                    class="project-card reveal"
-                                    data-project-id="hallconfig"
-                                    aria-haspopup="dialog"
-                                    aria-controls="projectModal"
-                                    aria-label="View Hall Config project details"
-                                >
-
-                                    <div class="project-visual project-visual-three">
-
-                                        <span class="project-visual-index">03</span>
-
-                                        <div class="project-visual-content">
-                                            <span class="project-visual-label">DESKTOP SOFTWARE</span>
-                                            <span class="project-visual-title">Hall Config<span>.</span></span>
-                                        </div>
-
-                                        <span class="project-open-icon">↗</span>
-
-                                    </div>
-
-                                    <div class="project-info">
-
-                                        <div class="project-meta">
-                                            <span>SELECTED PROJECT</span>
-                                        </div>
-
-                                        <h3>Hall Config</h3>
-
-                                        <p>
-                                            Controller configuration project.
-                                        </p>
-
-                                        <span class="project-card-action">
-                                            View case study <span>↗</span>
-                                        </span>
-
-                                    </div>
-
-                                </button>
-
-
-                            </div>
-
+                        <div class="project-visual-content">
+                          <span class="project-visual-label">WEB PLATFORM</span>
+                          <span class="project-visual-title"
+                            >PrintOrder<span>.</span></span
+                          >
                         </div>
 
-                    </section>
+                        <span class="project-open-icon">↗</span>
+                      </div>
 
-                    <footer class="page-footer" data-footer-route="projects" aria-hidden="true" inert>
-                        <div class="container footer-content">
-                            <a href="#home" class="brand" data-route-target="home">
-                                YA<span>.</span>
-                            </a>
-                            <p>
-                                © <span data-current-year></span> Yefta Asyel.
-                                All rights reserved.
-                            </p>
-                            <span class="footer-location">Selected Projects</span>
+                      <div class="project-info">
+                        <div class="project-meta">
+                          <span>FEATURED PROJECT</span>
                         </div>
-                    </footer>
 
+                        <h3>PrintOrder</h3>
+
+                        <p>Privacy-oriented self-service printing platform.</p>
+
+                        <span class="project-card-action">
+                          View case study <span>↗</span>
+                        </span>
+                      </div>
+                    </button>
+
+                    <!-- BOOK ROOM -->
+
+                    <button
+                      type="button"
+                      class="project-card reveal"
+                      data-project-id="bookroom"
+                      aria-haspopup="dialog"
+                      aria-controls="projectModal"
+                      aria-label="View Book Room project details"
+                    >
+                      <div class="project-visual project-visual-two">
+                        <span class="project-visual-index">02</span>
+
+                        <div class="project-visual-content">
+                          <span class="project-visual-label">APPLICATION</span>
+                          <span class="project-visual-title"
+                            >Book Room<span>.</span></span
+                          >
+                        </div>
+
+                        <span class="project-open-icon">↗</span>
+                      </div>
+
+                      <div class="project-info">
+                        <div class="project-meta">
+                          <span>SELECTED PROJECT</span>
+                        </div>
+
+                        <h3>Book Room</h3>
+
+                        <p>Room booking and management application.</p>
+
+                        <span class="project-card-action">
+                          View case study <span>↗</span>
+                        </span>
+                      </div>
+                    </button>
+
+                    <!-- HALL CONFIG -->
+
+                    <button
+                      type="button"
+                      class="project-card reveal"
+                      data-project-id="hallconfig"
+                      aria-haspopup="dialog"
+                      aria-controls="projectModal"
+                      aria-label="View Hall Config project details"
+                    >
+                      <div class="project-visual project-visual-three">
+                        <span class="project-visual-index">03</span>
+
+                        <div class="project-visual-content">
+                          <span class="project-visual-label"
+                            >DESKTOP SOFTWARE</span
+                          >
+                          <span class="project-visual-title"
+                            >Hall Config<span>.</span></span
+                          >
+                        </div>
+
+                        <span class="project-open-icon">↗</span>
+                      </div>
+
+                      <div class="project-info">
+                        <div class="project-meta">
+                          <span>SELECTED PROJECT</span>
+                        </div>
+
+                        <h3>Hall Config</h3>
+
+                        <p>Controller configuration project.</p>
+
+                        <span class="project-card-action">
+                          View case study <span>↗</span>
+                        </span>
+                      </div>
+                    </button>
+                  </div>
                 </div>
+              </section>
 
-            </section>
-
-
+              <footer
+                class="page-footer"
+                data-footer-route="projects"
+                aria-hidden="true"
+                inert
+              >
+                <div class="container footer-content">
+                  <a href="#home" class="brand" data-route-target="home">
+                    YA<span>.</span>
+                  </a>
+                  <p>
+                    © <span data-current-year></span> Yefta Asyel. All rights
+                    reserved.
+                  </p>
+                  <span class="footer-location">Selected Projects</span>
+                </div>
+              </footer>
+            </div>
+          </section>
         </div>
+      </main>
 
-    </main>
-
-
-
-    <button
+      <button
         class="back-to-top"
         id="backToTop"
         type="button"
@@ -1065,124 +1072,98 @@
         aria-hidden="true"
         title="Back to top"
         disabled
-    >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round"
-             stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 19V5"></path>
-            <path d="m6 11 6-6 6 6"></path>
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 19V5"></path>
+          <path d="m6 11 6-6 6 6"></path>
         </svg>
-    </button>
+      </button>
 
-
-    <!-- ==========================================
+      <!-- ==========================================
          PROJECT DETAIL MODAL
     =========================================== -->
 
-    <div
-        class="project-modal"
-        id="projectModal"
-        aria-hidden="true"
-        hidden
-    >
-
+      <div class="project-modal" id="projectModal" aria-hidden="true" hidden>
         <button
-            type="button"
-            class="project-modal-backdrop"
-            data-modal-close
-            aria-label="Close project details"
-            tabindex="-1"
+          type="button"
+          class="project-modal-backdrop"
+          data-modal-close
+          aria-label="Close project details"
+          tabindex="-1"
         ></button>
 
-
         <div
-            class="project-modal-dialog"
-            id="projectModalDialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="projectModalTitle"
-            tabindex="-1"
+          class="project-modal-dialog"
+          id="projectModalDialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="projectModalTitle"
+          tabindex="-1"
         >
+          <!-- Modal Header -->
 
-            <!-- Modal Header -->
+          <header class="project-modal-header">
+            <div class="project-modal-heading">
+              <span class="eyebrow" id="modalCategory">
+                PROJECT / CASE STUDY
+              </span>
 
-            <header class="project-modal-header">
+              <h2 id="projectModalTitle">Project Name</h2>
 
-                <div class="project-modal-heading">
+              <p id="modalSubtitle">Project description.</p>
 
-                    <span class="eyebrow" id="modalCategory">
-                        PROJECT / CASE STUDY
-                    </span>
-
-                    <h2 id="projectModalTitle">
-                        Project Name
-                    </h2>
-
-                    <p id="modalSubtitle">
-                        Project description.
-                    </p>
-
-                    <div class="modal-tags" id="modalTags"></div>
-
-                </div>
-
-                <div class="project-modal-header-actions">
-
-                    <button
-                        type="button"
-                        class="modal-close-button"
-                        id="modalCloseButton"
-                        aria-label="Close project details"
-                    >
-                        <svg viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.8"
-                             stroke-linecap="round" stroke-linejoin="round"
-                             aria-hidden="true">
-                            <path d="m18 6-12 12M6 6l12 12"></path>
-                        </svg>
-                    </button>
-
-                </div>
-
-            </header>
-
-
-            <!-- Modal Scroll Content -->
-
-            <div class="project-modal-scroll" id="projectModalScroll">
-
-                <div class="project-modal-content" id="projectModalContent">
-
-                    <!-- Populated by script.js -->
-
-                </div>
-
+              <div class="modal-tags" id="modalTags"></div>
             </div>
 
-
-            <!-- Modal Bottom Navigation -->
-
-            <footer class="project-modal-footer">
-
-                <span class="modal-footer-label">
-                    PROJECT CASE STUDY
-                </span>
-
-                <button
-                    type="button"
-                    class="modal-footer-close"
-                    data-modal-close
+            <div class="project-modal-header-actions">
+              <button
+                type="button"
+                class="modal-close-button"
+                id="modalCloseButton"
+                aria-label="Close project details"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
                 >
-                    Close Details ↑
-                </button>
+                  <path d="m18 6-12 12M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </header>
 
-            </footer>
+          <!-- Modal Scroll Content -->
 
+          <div class="project-modal-scroll" id="projectModalScroll">
+            <div class="project-modal-content" id="projectModalContent">
+              <!-- Populated by script.js -->
+            </div>
+          </div>
+
+          <!-- Modal Bottom Navigation -->
+
+          <footer class="project-modal-footer">
+            <span class="modal-footer-label"> PROJECT CASE STUDY </span>
+
+            <button type="button" class="modal-footer-close" data-modal-close>
+              Close Details ↑
+            </button>
+          </footer>
         </div>
-
+      </div>
     </div>
-
-</div>
-
-</body>
+  </body>
 </html>
