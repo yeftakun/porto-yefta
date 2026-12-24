@@ -15,8 +15,8 @@
 */
 
 const CONTACT = {
-    email: "",
-    linkedin: "",
+    email: "yeftakun34@gmail.com",
+    whatsapp: "+62895329517355",
 
     github: "https://github.com/yeftakun",
     website: "https://yeftaasyel.net"
@@ -1253,6 +1253,16 @@ const contactIcons = {
             <circle cx="12" cy="12" r="9"></circle>
             <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
         </svg>
+    `,
+
+    whatsapp: `
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M20.5 11.5a8.5 8.5 0 0 1-12.9 7.3L3 20l1.2-4.3a8.5 8.5 0 1 1 16.3-4.2Z"></path>
+            <path d="M8.2 8.5c.2-.5.5-.5.8-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.4c0 .3 0 .6-.5.8-.5.2-1.2.3-2 .1-1-.2-2.2-.9-3.3-2-1.1-1.1-1.8-2.3-2-3.3-.2-.8-.1-1.5.1-2Z"></path>
+        </svg>
     `
 
 };
@@ -1308,24 +1318,12 @@ function renderContact() {
             href: CONTACT.email ? `mailto:${CONTACT.email}` : ""
         },
         {
-            icon: "linkedin",
-            title: "LinkedIn",
-            description: "Professional profile",
-            href: CONTACT.linkedin,
-            external: true
-        },
-        {
-            icon: "github",
-            title: "GitHub",
-            description: "Repositories and projects",
-            href: CONTACT.github,
-            external: true
-        },
-        {
-            icon: "website",
-            title: "yeftaasyel.net",
-            description: "Social hub and online presence",
-            href: CONTACT.website,
+            icon: "whatsapp",
+            title: "WhatsApp",
+            description: CONTACT.whatsapp,
+            href: CONTACT.whatsapp
+                ? `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`
+                : "",
             external: true
         }
     ];

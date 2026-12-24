@@ -491,6 +491,23 @@ svg {
   font-size: 10px;
 }
 
+.contact-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-footer-links a {
+  color: var(--text-secondary);
+  font-size: 10px;
+  transition: color var(--transition-fast);
+}
+
+.contact-footer-links a:hover,
+.contact-footer-links a:focus-visible {
+  color: var(--accent);
+}
+
 /* =====================================================
    07. TYPOGRAPHY & BUTTONS
 ===================================================== */
@@ -3415,6 +3432,21 @@ p {
   color: #91a4bd;
 }
 
+.detail-contact-section .contact-footer-links {
+  padding-top: 16px;
+  margin-top: 18px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.detail-contact-section .contact-footer-links a {
+  color: #a9b8cc;
+}
+
+.detail-contact-section .contact-footer-links a:hover,
+.detail-contact-section .contact-footer-links a:focus-visible {
+  color: #93c5fd;
+}
+
 .detail-contact-section .contact-pending {
   opacity: 0.62;
 }
@@ -3505,8 +3537,13 @@ p {
   }
 
   .footer-content p,
-  .footer-location {
+  .footer-location,
+  .contact-footer-links a {
     font-size: 9px;
+  }
+
+  .contact-footer-links {
+    gap: 10px;
   }
 
   .back-to-top {
@@ -3800,17 +3837,13 @@ p {
   color: #f8fafc;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 0;
   box-shadow: none;
-  transition:
-    transform var(--transition),
-    border-color var(--transition);
+  transition: transform var(--transition);
 }
 
 .detail-contact-section .contact-link:hover {
   background: transparent;
-  border-color: rgba(96, 165, 250, 0.72);
   transform: translateX(3px);
 }
 
