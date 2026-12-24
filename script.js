@@ -855,9 +855,6 @@ function initializeNavigation() {
 }
 
 
-initializeNavigation();
-
-
 /* =====================================================
    11. MAIN NAVIGATION CLICK
 ===================================================== */
@@ -1090,6 +1087,9 @@ detailsScroll?.addEventListener(
     updateAboutAnchorOnScroll,
     { passive: true }
 );
+
+
+initializeNavigation();
 
 
 /* =====================================================

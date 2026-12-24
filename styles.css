@@ -1387,7 +1387,7 @@ p {
 }
 
 .detail-section-heading h3 {
-  margin-top: 8px;
+  margin-top: 0;
   font-size: 25px;
 }
 
@@ -1405,53 +1405,18 @@ p {
 ===================================================== */
 
 .education-entry {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 16px;
-
-  padding: 22px;
-
-  background: var(--surface);
-
-  border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
-
-  box-shadow: var(--shadow-small);
-
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition);
-}
-
-.education-entry:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-medium);
-}
-
-.education-entry-symbol {
-  width: 48px;
-  height: 48px;
-
-  flex-shrink: 0;
-
-  display: grid;
-  place-items: center;
-
-  color: var(--accent);
-  background: var(--accent-soft);
-
-  border-radius: var(--radius-medium);
-}
-
-.education-entry-symbol svg {
-  width: 23px;
-  height: 23px;
+  padding-bottom: 0;
 }
 
 .education-entry-content {
-  flex: 1 1 200px;
   min-width: 0;
+}
+
+.education-entry-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .entry-overline {
@@ -1463,13 +1428,19 @@ p {
 }
 
 .education-entry-content h4 {
-  margin-top: 7px;
+  margin-top: 0;
   font-size: 16px;
 }
 
 .entry-subtitle {
   margin-top: 5px;
   font-size: 12px;
+}
+
+.entry-period {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
 }
 
 .entry-description {
@@ -1484,7 +1455,7 @@ p {
 .entry-location {
   display: inline-block;
 
-  margin-top: 11px;
+  margin-top: 9px;
 
   color: var(--accent);
   font-size: 10px;
@@ -1509,18 +1480,18 @@ p {
 ===================================================== */
 
 .experience-entry {
-  display: flex;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
   align-items: flex-start;
   gap: 17px;
 
-  padding: 24px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--border);
+}
 
-  background: var(--surface);
-
-  border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
-
-  box-shadow: var(--shadow-small);
+.experience-entry:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .experience-entry-marker {
@@ -1532,10 +1503,9 @@ p {
   margin-top: 5px;
 
   background: var(--accent);
-  border: 2px solid var(--surface);
+  border: 0;
 
   border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .experience-entry-content {
@@ -1543,19 +1513,26 @@ p {
   min-width: 0;
 }
 
-.experience-entry-heading {
+.experience-entry-meta {
   display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 7px;
 }
 
-.experience-entry-heading h4 {
-  margin-top: 7px;
+.experience-entry-content > h4 {
+  margin-top: 0;
   font-size: 15px;
 }
 
-.experience-entry-content > p {
+.experience-entry-content > .entry-subtitle {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.experience-entry-content > .experience-description {
   max-width: 700px;
 
   margin-top: 11px;
@@ -3080,20 +3057,6 @@ p {
     margin-bottom: 30px;
   }
 
-  .education-entry {
-    align-items: center;
-    padding: 28px;
-  }
-
-  .experience-entry {
-    padding: 29px;
-  }
-
-  .experience-entry-heading {
-    align-items: center;
-    flex-direction: row;
-  }
-
   .detail-skill-item {
     padding: 23px 27px;
   }
@@ -3643,14 +3606,6 @@ p {
 
 .experience-entry {
   width: 100%;
-}
-
-.experience-entry-heading {
-  align-items: flex-start;
-}
-
-.experience-entry-heading .entry-subtitle {
-  margin-top: 5px;
 }
 
 /* Skills: alternating speech-bubble layout */
