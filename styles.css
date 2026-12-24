@@ -3187,13 +3187,6 @@ p {
     gap: 22px;
   }
 
-  .project-card:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .project-card:first-child .project-visual {
-    min-height: 270px;
-  }
 }
 
 /* =====================================================
