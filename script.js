@@ -1378,7 +1378,17 @@ function preloadProjectThumbnails() {
     }
 
     const image = new Image();
-    const finishLoading = () => visual.classList.remove("is-loading");
+    const finishLoading = () => {
+      if (image.naturalWidth > 0) {
+        const safeThumbnailUrl = thumbnailUrl.replace(/"/g, "%22");
+        visual.style.backgroundImage = `linear-gradient(rgba(8, 15, 32, 0.18), rgba(8, 15, 32, 0.38)), url("${safeThumbnailUrl}")`;
+        visual.style.backgroundPosition = "center";
+        visual.style.backgroundSize = "cover";
+        visual.style.backgroundRepeat = "no-repeat";
+      }
+
+      visual.classList.remove("is-loading");
+    };
 
     image.onload = finishLoading;
     image.onerror = finishLoading;

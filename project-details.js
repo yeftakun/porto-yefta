@@ -93,10 +93,15 @@ const PROJECT_DETAILS = {
     ],
 
     gallery: [
-      {
-        src: "assets/proj-printorder.webp",
-        caption: "PrintOrder platform interface",
-      },
+      { src: "assets/printorder/0-proj-printorder-cover.webp", caption: "PrintOrder overview" },
+      { src: "assets/printorder/1-halaman-utama-pelanggan.png", caption: "Customer home and print setup" },
+      { src: "assets/printorder/2-halaman-konfirmasi-toko.png", caption: "Shop confirmation" },
+      { src: "assets/printorder/3-halaman-sesi-cetak.png", caption: "Print session" },
+      { src: "assets/printorder/4-daftar-tugas-cetak.png", caption: "Print job list" },
+      { src: "assets/printorder/5-ringkasan-portal-mitra.png", caption: "Partner portal overview" },
+      { src: "assets/printorder/6-toko-portal-mitra.jpg", caption: "Partner shop settings" },
+      { src: "assets/printorder/7-aplikasi-klien-desktop.png", caption: "Windows desktop client" },
+      { src: "assets/printorder/8-daftar-tugas-cetak.png", caption: "Desktop print queue" },
     ],
 
     links: {
@@ -183,10 +188,9 @@ const PROJECT_DETAILS = {
     ],
 
     gallery: [
-      {
-        src: "assets/proj-book.webp",
-        caption: "Room booking timeline and form",
-      },
+      { src: "assets/bookroom/1-bookroom-timeline-main.png", caption: "Room booking timeline and request form" },
+      { src: "assets/bookroom/2-bookroom-list-booking.png", caption: "Room booking list" },
+      { src: "assets/bookroom/3-bookroom-detail-booking.png", caption: "Booking details" },
     ],
 
     links: {
@@ -268,10 +272,8 @@ const PROJECT_DETAILS = {
     ],
 
     gallery: [
-      {
-        src: "assets/proj-laparchive.webp",
-        caption: "Assetto Corsa lap archive",
-      },
+      { src: "assets/laparchive/aclap1.png", caption: "Lap archive dashboard" },
+      { src: "assets/laparchive/aclap2.png", caption: "Lap time leaderboard" },
     ],
 
     links: {
@@ -346,7 +348,12 @@ const PROJECT_DETAILS = {
       { name: "Custom Shaders Patch (CSP)", icon: "assets/icons/csp.svg" },
     ],
 
-    gallery: [],
+    gallery: [
+      { src: "assets/gamepadtweaks/1-preview.png", caption: "GamepadTweaks preview in Assetto Corsa" },
+      { src: "assets/gamepadtweaks/2-part1.png", caption: "Trigger signal settings" },
+      { src: "assets/gamepadtweaks/3-part2.png", caption: "Trigger sensitivity curve and preview" },
+      { src: "assets/gamepadtweaks/4-part3.png", caption: "Vibration manager" },
+    ],
 
     links: {
       github: "https://github.com/yeftakun/GamepadTweaks",
@@ -539,7 +546,13 @@ const PROJECT_DETAILS = {
       },
     ],
 
-    gallery: [],
+    gallery: [
+      { src: "assets/keyptz/1-general.png", caption: "keyPTZ-desktop general settings" },
+      { src: "assets/keyptz/2-button-mapping.png", caption: "Keyboard to gamepad button mapping" },
+      { src: "assets/keyptz/3-analog-gampad-mapping.png", caption: "Keyboard to gamepad analog mapping" },
+      { src: "assets/keyptz/4-profiles.png", caption: "Profile option" },
+
+    ],
 
     links: {
       github: "https://github.com/yeftakun/keyptz-desktop",
@@ -629,7 +642,10 @@ const PROJECT_DETAILS = {
       },
     ],
 
-    gallery: [],
+    gallery: [
+      { src: "assets/miawshare/1-miawshare-feed.png", caption: "MiawShare community feed" },
+      { src: "assets/miawshare/2-miawshare-post.png", caption: "Community post detail" },
+    ],
 
     links: {
       github: "https://github.com/yeftakun/miawshare",
@@ -888,15 +904,15 @@ const PROJECT_DETAILS = {
 
     gallery: [
       {
-        src: "assets/proj-nutriscan.png",
+        src: "assets/nutriscan/proj-nutriscan.png",
         caption: "Home page of the NutriScan App.",
       },
       {
-        src: "assets/proj-nutriscan-2.png",
+        src: "assets/nutriscan/proj-nutriscan-2.png",
         caption: "Scanned card displaying a 3D fruit model.",
       },
       {
-        src: "assets/proj-nutriscan-3.png",
+        src: "assets/nutriscan/proj-nutriscan-3.png",
         caption:
           "Information of scanned fruid showing nutrition facts and benefits.",
       },
